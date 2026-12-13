@@ -1,0 +1,821 @@
+:root{
+            --bg-dark: #0B1120;
+            --card-bg: #172033;
+            --card-inner: #1E293B;
+            --border-color: #334155;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --accent-blue: #0284C7;
+            --accent-sky: #38BDF8;
+            --accent-green: #10B981;
+            --accent-amber: #F59E0B;
+            --accent-red: #EF4444;
+        }
+#v-profile .profile-wrapper,#v-profile.profile-wrapper,#settings .profile-wrapper,#settings.profile-wrapper,#signInModal .profile-wrapper,#signInModal.profile-wrapper,#editProfileModal .profile-wrapper,#editProfileModal.profile-wrapper{
+            max-width: 1700px;
+            width: 100%;
+            margin: 0 auto;
+            padding: clamp(14px, 3vw, 28px);
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 24px;
+        }
+#v-profile .user-card,#v-profile.user-card,#settings .user-card,#settings.user-card,#signInModal .user-card,#signInModal.user-card,#editProfileModal .user-card,#editProfileModal.user-card{
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: fit-content;
+        }
+#v-profile .avatar-large,#v-profile.avatar-large,#settings .avatar-large,#settings.avatar-large,#signInModal .avatar-large,#signInModal.avatar-large,#editProfileModal .avatar-large,#editProfileModal.avatar-large{
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-sky) 100%);
+            color: #FFFFFF;
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--card-inner);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+            margin-bottom: 16px;
+        }
+#v-profile .user-name,#v-profile.user-name,#settings .user-name,#settings.user-name,#signInModal .user-name,#signInModal.user-name,#editProfileModal .user-name,#editProfileModal.user-name{
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+#v-profile .user-email,#v-profile.user-email,#settings .user-email,#settings.user-email,#signInModal .user-email,#signInModal.user-email,#editProfileModal .user-email,#editProfileModal.user-email{
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+#v-profile .profile-actions,#v-profile.profile-actions,#settings .profile-actions,#settings.profile-actions,#signInModal .profile-actions,#signInModal.profile-actions,#editProfileModal .profile-actions,#editProfileModal.profile-actions{
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-top: 8px;
+        }
+#v-profile .profile-btn,#v-profile.profile-btn,#settings .profile-btn,#settings.profile-btn,#signInModal .profile-btn,#signInModal.profile-btn,#editProfileModal .profile-btn,#editProfileModal.profile-btn{
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+#v-profile .btn-signin,#v-profile.btn-signin,#settings .btn-signin,#settings.btn-signin,#signInModal .btn-signin,#signInModal.btn-signin,#editProfileModal .btn-signin,#editProfileModal.btn-signin{
+            background: var(--accent-blue);
+            color: #FFFFFF;
+            border-color: var(--accent-blue);
+        }
+#v-profile .btn-signin:hover,#v-profile.btn-signin:hover,#settings .btn-signin:hover,#settings.btn-signin:hover,#signInModal .btn-signin:hover,#signInModal.btn-signin:hover,#editProfileModal .btn-signin:hover,#editProfileModal.btn-signin:hover{
+            background: #0369A1;
+        }
+#v-profile .btn-signout,#v-profile.btn-signout,#settings .btn-signout,#settings.btn-signout,#signInModal .btn-signout,#signInModal.btn-signout,#editProfileModal .btn-signout,#editProfileModal.btn-signout{
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+#v-profile .btn-signout:hover,#v-profile.btn-signout:hover,#settings .btn-signout:hover,#settings.btn-signout:hover,#signInModal .btn-signout:hover,#signInModal.btn-signout:hover,#editProfileModal .btn-signout:hover,#editProfileModal.btn-signout:hover{
+            background: rgba(239, 68, 68, 0.2);
+        }
+#v-profile .modal-overlay,#v-profile.modal-overlay,#settings .modal-overlay,#settings.modal-overlay,#signInModal .modal-overlay,#signInModal.modal-overlay,#editProfileModal .modal-overlay,#editProfileModal.modal-overlay{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+#v-profile .modal,#v-profile.modal,#settings .modal,#settings.modal,#signInModal .modal,#signInModal.modal,#editProfileModal .modal,#editProfileModal.modal{
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 400px;
+        }
+#v-profile .modal-title,#v-profile.modal-title,#settings .modal-title,#settings.modal-title,#signInModal .modal-title,#signInModal.modal-title,#editProfileModal .modal-title,#editProfileModal.modal-title{
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+#v-profile .form-group,#v-profile.form-group,#settings .form-group,#settings.form-group,#signInModal .form-group,#signInModal.form-group,#editProfileModal .form-group,#editProfileModal.form-group{
+            margin-bottom: 16px;
+        }
+#v-profile .form-label,#v-profile.form-label,#settings .form-label,#settings.form-label,#signInModal .form-label,#signInModal.form-label,#editProfileModal .form-label,#editProfileModal.form-label{
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+#v-profile .form-input,#v-profile.form-input,#settings .form-input,#settings.form-input,#signInModal .form-input,#signInModal.form-input,#editProfileModal .form-input,#editProfileModal.form-input{
+            width: 100%;
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+#v-profile .form-input:focus,#v-profile.form-input:focus,#settings .form-input:focus,#settings.form-input:focus,#signInModal .form-input:focus,#signInModal.form-input:focus,#editProfileModal .form-input:focus,#editProfileModal.form-input:focus{
+            outline: none;
+            border-color: var(--accent-sky);
+        }
+#v-profile .modal-actions,#v-profile.modal-actions,#settings .modal-actions,#settings.modal-actions,#signInModal .modal-actions,#signInModal.modal-actions,#editProfileModal .modal-actions,#editProfileModal.modal-actions{
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+#v-profile .modal-btn,#v-profile.modal-btn,#settings .modal-btn,#settings.modal-btn,#signInModal .modal-btn,#signInModal.modal-btn,#editProfileModal .modal-btn,#editProfileModal.modal-btn{
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+#v-profile .btn-cancel,#v-profile.btn-cancel,#settings .btn-cancel,#settings.btn-cancel,#signInModal .btn-cancel,#signInModal.btn-cancel,#editProfileModal .btn-cancel,#editProfileModal.btn-cancel{
+            background: var(--card-inner);
+            color: var(--text-muted);
+        }
+#v-profile .btn-save,#v-profile.btn-save,#settings .btn-save,#settings.btn-save,#signInModal .btn-save,#signInModal.btn-save,#editProfileModal .btn-save,#editProfileModal.btn-save{
+            background: var(--accent-blue);
+            color: #FFFFFF;
+            border-color: var(--accent-blue);
+        }
+#v-profile .profile-wrapper > main,#v-profile.profile-wrapper > main,#settings .profile-wrapper > main,#settings.profile-wrapper > main,#signInModal .profile-wrapper > main,#signInModal.profile-wrapper > main,#editProfileModal .profile-wrapper > main,#editProfileModal.profile-wrapper > main,#v-profile .profile-wrapper > .side-col,#v-profile.profile-wrapper > .side-col,#settings .profile-wrapper > .side-col,#settings.profile-wrapper > .side-col,#signInModal .profile-wrapper > .side-col,#signInModal.profile-wrapper > .side-col,#editProfileModal .profile-wrapper > .side-col,#editProfileModal.profile-wrapper > .side-col{ min-width: 0; }
+#v-profile .profile-wrapper > main,#v-profile.profile-wrapper > main,#settings .profile-wrapper > main,#settings.profile-wrapper > main,#signInModal .profile-wrapper > main,#signInModal.profile-wrapper > main,#editProfileModal .profile-wrapper > main,#editProfileModal.profile-wrapper > main{ max-width: none; margin: 0; padding: 0; }
+#v-profile .forest-card,#v-profile.forest-card,#settings .forest-card,#settings.forest-card,#signInModal .forest-card,#signInModal.forest-card,#editProfileModal .forest-card,#editProfileModal.forest-card{
+            min-width: 0;
+            max-width: 100%;
+            margin-top: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+        }
+#v-profile .forest-head,#v-profile.forest-head,#settings .forest-head,#settings.forest-head,#signInModal .forest-head,#signInModal.forest-head,#editProfileModal .forest-head,#editProfileModal.forest-head{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+#v-profile .forest-title,#v-profile.forest-title,#settings .forest-title,#settings.forest-title,#signInModal .forest-title,#signInModal.forest-title,#editProfileModal .forest-title,#editProfileModal.forest-title{
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+#v-profile .forest-nav,#v-profile.forest-nav,#settings .forest-nav,#settings.forest-nav,#signInModal .forest-nav,#signInModal.forest-nav,#editProfileModal .forest-nav,#editProfileModal.forest-nav{
+            display: flex;
+            align-items: center;
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+        }
+#v-profile .forest-nav button,#v-profile.forest-nav button,#settings .forest-nav button,#settings.forest-nav button,#signInModal .forest-nav button,#signInModal.forest-nav button,#editProfileModal .forest-nav button,#editProfileModal.forest-nav button{
+            background: none;
+            border: 0;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+#v-profile .forest-nav button:hover,#v-profile.forest-nav button:hover,#settings .forest-nav button:hover,#settings.forest-nav button:hover,#signInModal .forest-nav button:hover,#signInModal.forest-nav button:hover,#editProfileModal .forest-nav button:hover,#editProfileModal.forest-nav button:hover{
+            color: var(--accent-sky);
+        }
+#v-profile .forest-nav span,#v-profile.forest-nav span,#settings .forest-nav span,#settings.forest-nav span,#signInModal .forest-nav span,#signInModal.forest-nav span,#editProfileModal .forest-nav span,#editProfileModal.forest-nav span{
+            padding: 0 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 120px;
+            text-align: center;
+        }
+#v-profile .forest-tabs,#v-profile.forest-tabs,#settings .forest-tabs,#settings.forest-tabs,#signInModal .forest-tabs,#signInModal.forest-tabs,#editProfileModal .forest-tabs,#editProfileModal.forest-tabs{
+            display: inline-flex;
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+#v-profile .forest-tab-btn,#v-profile.forest-tab-btn,#settings .forest-tab-btn,#settings.forest-tab-btn,#signInModal .forest-tab-btn,#signInModal.forest-tab-btn,#editProfileModal .forest-tab-btn,#editProfileModal.forest-tab-btn{
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+#v-profile .forest-tab-btn.active,#v-profile.forest-tab-btn.active,#settings .forest-tab-btn.active,#settings.forest-tab-btn.active,#signInModal .forest-tab-btn.active,#signInModal.forest-tab-btn.active,#editProfileModal .forest-tab-btn.active,#editProfileModal.forest-tab-btn.active{
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+#v-profile .forest-session-banner,#v-profile.forest-session-banner,#settings .forest-session-banner,#settings.forest-session-banner,#signInModal .forest-session-banner,#signInModal.forest-session-banner,#editProfileModal .forest-session-banner,#editProfileModal.forest-session-banner{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+        }
+#v-profile .forest-stat-group,#v-profile.forest-stat-group,#settings .forest-stat-group,#settings.forest-stat-group,#signInModal .forest-stat-group,#signInModal.forest-stat-group,#editProfileModal .forest-stat-group,#editProfileModal.forest-stat-group{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+#v-profile .forest-stat-main,#v-profile.forest-stat-main,#settings .forest-stat-main,#settings.forest-stat-main,#signInModal .forest-stat-main,#signInModal.forest-stat-main,#editProfileModal .forest-stat-main,#editProfileModal.forest-stat-main{
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+        }
+#v-profile .forest-stat-sub,#v-profile.forest-stat-sub,#settings .forest-stat-sub,#settings.forest-stat-sub,#signInModal .forest-stat-sub,#signInModal.forest-stat-sub,#editProfileModal .forest-stat-sub,#editProfileModal.forest-stat-sub{
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent, var(--accent-amber));
+            background: color-mix(in srgb, var(--accent, #F59E0B) 15%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent, #F59E0B) 40%, transparent);
+            border-radius: 999px;
+            padding: 3px 10px;
+        }
+#v-profile .forest-stat-scope,#v-profile.forest-stat-scope,#settings .forest-stat-scope,#settings.forest-stat-scope,#signInModal .forest-stat-scope,#signInModal.forest-stat-scope,#editProfileModal .forest-stat-scope,#editProfileModal.forest-stat-scope{
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+#v-profile .forest-ground-wrap,#v-profile.forest-ground-wrap,#settings .forest-ground-wrap,#settings.forest-ground-wrap,#signInModal .forest-ground-wrap,#signInModal.forest-ground-wrap,#editProfileModal .forest-ground-wrap,#editProfileModal.forest-ground-wrap{
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+        }
+#v-profile .forest-ground-stage,#v-profile.forest-ground-stage,#settings .forest-ground-stage,#settings.forest-ground-stage,#signInModal .forest-ground-stage,#signInModal.forest-ground-stage,#editProfileModal .forest-ground-stage,#editProfileModal.forest-ground-stage{
+            
+            --sky-top: #7cc4f5;
+            --sky-bot: #d6efff;
+            --hill-back: #5f9a46;
+            --grass-top: #4d8a37;
+            --grass-bot: #356b27;
+            --sun: #fde68a;
+            --sun-glow: rgba(253, 230, 138, 0.55);
+            --patch: rgba(255, 255, 255, 0.07);
+            --mound: rgba(0, 0, 0, 0.32);
+            --stars: linear-gradient(transparent, transparent);
+
+            position: relative;
+            isolation: isolate;
+            min-height: 230px;
+            padding: 116px clamp(12px, 3vw, 28px) 26px;
+            background:
+                var(--stars),
+                radial-gradient(ellipse 16% 22% at 50% 100%, var(--patch), transparent 70%) 18% 82% / 220px 70px no-repeat,
+                radial-gradient(ellipse 16% 22% at 50% 100%, var(--patch), transparent 70%) 78% 66% / 260px 80px no-repeat,
+                linear-gradient(180deg, transparent 0 84px, var(--grass-top) 84px, var(--grass-bot) 100%),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100px);
+        }
+#v-profile .forest-ground-stage::before,#v-profile.forest-ground-stage::before,#settings .forest-ground-stage::before,#settings.forest-ground-stage::before,#signInModal .forest-ground-stage::before,#signInModal.forest-ground-stage::before,#editProfileModal .forest-ground-stage::before,#editProfileModal.forest-ground-stage::before{
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: -10%;
+            right: -10%;
+            top: 52px;
+            height: 120px;
+            background: linear-gradient(180deg, var(--hill-back) 0%, transparent 100%);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            box-shadow: inset 0 10px 18px -8px rgba(255, 255, 255, 0.25);
+        }
+#v-profile .forest-ground-stage::after,#v-profile.forest-ground-stage::after,#settings .forest-ground-stage::after,#settings.forest-ground-stage::after,#signInModal .forest-ground-stage::after,#signInModal.forest-ground-stage::after,#editProfileModal .forest-ground-stage::after,#editProfileModal.forest-ground-stage::after{
+            content: '';
+            position: absolute;
+            z-index: -2;
+            top: 18px;
+            right: clamp(18px, 6vw, 56px);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--sun);
+            box-shadow: 0 0 0 8px var(--sun-glow), 0 0 40px 10px var(--sun-glow);
+        }
+html[data-theme="dark"] #v-profile .forest-ground-stage,html[data-theme="dark"] #settings .forest-ground-stage,html[data-theme="dark"] #signInModal .forest-ground-stage,html[data-theme="dark"] #editProfileModal .forest-ground-stage{
+            --sky-top: #0b1d3a; --sky-bot: #25466f;
+            --hill-back: #1f5a3a; --grass-top: #1b4d30; --grass-bot: #0f3320;
+            --sun: #e2e8f0; --sun-glow: rgba(226, 232, 240, 0.18);
+            --stars: radial-gradient(1.4px 1.4px at 9% 16px,#fff,transparent),radial-gradient(1px 1px at 21% 44px,#fff,transparent),radial-gradient(1.6px 1.6px at 33% 22px,#fff,transparent),radial-gradient(1px 1px at 47% 52px,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 14px,#fff,transparent),radial-gradient(1px 1px at 69% 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26px,#fff,transparent),radial-gradient(1px 1px at 90% 56px,#fff,transparent);
+        }
+html[data-season="spring"] #v-profile .forest-ground-stage,html[data-season="spring"] #settings .forest-ground-stage,html[data-season="spring"] #signInModal .forest-ground-stage,html[data-season="spring"] #editProfileModal .forest-ground-stage{
+            --sky-top: #9bd5f7; --sky-bot: #ffeef6;
+            --hill-back: #86c25a; --grass-top: #6fb246; --grass-bot: #4d8f2f;
+            --sun: #fff3b0; --sun-glow: rgba(255, 243, 176, 0.55);
+        }
+html[data-season="spring"][data-theme="dark"] #v-profile .forest-ground-stage,html[data-season="spring"][data-theme="dark"] #settings .forest-ground-stage,html[data-season="spring"][data-theme="dark"] #signInModal .forest-ground-stage,html[data-season="spring"][data-theme="dark"] #editProfileModal .forest-ground-stage{
+            --sky-top: #24143a; --sky-bot: #7a3f6e;
+            --hill-back: #3f6e44; --grass-top: #366440; --grass-bot: #21402a;
+            --sun: #ffe4f1; --sun-glow: rgba(255, 228, 241, 0.2);
+            --stars: radial-gradient(1.4px 1.4px at 9% 16px,#fff,transparent),radial-gradient(1px 1px at 21% 44px,#fff,transparent),radial-gradient(1.6px 1.6px at 33% 22px,#fff,transparent),radial-gradient(1px 1px at 47% 52px,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 14px,#fff,transparent),radial-gradient(1px 1px at 69% 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26px,#fff,transparent),radial-gradient(1px 1px at 90% 56px,#fff,transparent);
+        }
+html[data-season="summer"] #v-profile .forest-ground-stage,html[data-season="summer"] #settings .forest-ground-stage,html[data-season="summer"] #signInModal .forest-ground-stage,html[data-season="summer"] #editProfileModal .forest-ground-stage{
+            --sky-top: #38a3f0; --sky-bot: #bfe6ff;
+            --hill-back: #3f9a5f; --grass-top: #2f8a50; --grass-bot: #1f6b3b;
+            --sun: #fcd34d; --sun-glow: rgba(252, 211, 77, 0.55);
+        }
+html[data-season="summer"][data-theme="dark"] #v-profile .forest-ground-stage,html[data-season="summer"][data-theme="dark"] #settings .forest-ground-stage,html[data-season="summer"][data-theme="dark"] #signInModal .forest-ground-stage,html[data-season="summer"][data-theme="dark"] #editProfileModal .forest-ground-stage{
+            --sky-top: #04202a; --sky-bot: #10525c;
+            --hill-back: #1d5c4a; --grass-top: #17503f; --grass-bot: #0b2f26;
+            --sun: #fef3c7; --sun-glow: rgba(254, 243, 199, 0.2);
+            --stars: radial-gradient(1.4px 1.4px at 9% 16px,#fff,transparent),radial-gradient(1px 1px at 21% 44px,#fff,transparent),radial-gradient(1.6px 1.6px at 33% 22px,#fff,transparent),radial-gradient(1px 1px at 47% 52px,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 14px,#fff,transparent),radial-gradient(1px 1px at 69% 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26px,#fff,transparent),radial-gradient(1px 1px at 90% 56px,#fff,transparent);
+        }
+html[data-season="autumn"] #v-profile .forest-ground-stage,html[data-season="autumn"] #settings .forest-ground-stage,html[data-season="autumn"] #signInModal .forest-ground-stage,html[data-season="autumn"] #editProfileModal .forest-ground-stage{
+            --sky-top: #f4a261; --sky-bot: #ffe3c2;
+            --hill-back: #b7792f; --grass-top: #a0651f; --grass-bot: #744511;
+            --sun: #fb923c; --sun-glow: rgba(251, 146, 60, 0.5);
+            --patch: rgba(255, 220, 160, 0.12);
+        }
+html[data-season="autumn"][data-theme="dark"] #v-profile .forest-ground-stage,html[data-season="autumn"][data-theme="dark"] #settings .forest-ground-stage,html[data-season="autumn"][data-theme="dark"] #signInModal .forest-ground-stage,html[data-season="autumn"][data-theme="dark"] #editProfileModal .forest-ground-stage{
+            --sky-top: #2a1407; --sky-bot: #7a4118;
+            --hill-back: #6b4217; --grass-top: #5a3813; --grass-bot: #33200a;
+            --sun: #fdba74; --sun-glow: rgba(253, 186, 116, 0.2);
+            --stars: radial-gradient(1.4px 1.4px at 9% 16px,#fff,transparent),radial-gradient(1px 1px at 21% 44px,#fff,transparent),radial-gradient(1.6px 1.6px at 33% 22px,#fff,transparent),radial-gradient(1px 1px at 47% 52px,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 14px,#fff,transparent),radial-gradient(1px 1px at 69% 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26px,#fff,transparent),radial-gradient(1px 1px at 90% 56px,#fff,transparent);
+        }
+html[data-season="winter"] #v-profile .forest-ground-stage,html[data-season="winter"] #settings .forest-ground-stage,html[data-season="winter"] #signInModal .forest-ground-stage,html[data-season="winter"] #editProfileModal .forest-ground-stage{
+            --sky-top: #8aa4c8; --sky-bot: #e6eef8;
+            --hill-back: #cfdcec; --grass-top: #dde8f4; --grass-bot: #a9bcd5;
+            --sun: #f8fafc; --sun-glow: rgba(248, 250, 252, 0.6);
+            --patch: rgba(148, 163, 184, 0.2);
+            --mound: rgba(100, 130, 170, 0.38);
+        }
+html[data-season="winter"][data-theme="dark"] #v-profile .forest-ground-stage,html[data-season="winter"][data-theme="dark"] #settings .forest-ground-stage,html[data-season="winter"][data-theme="dark"] #signInModal .forest-ground-stage,html[data-season="winter"][data-theme="dark"] #editProfileModal .forest-ground-stage{
+            --sky-top: #07101f; --sky-bot: #263f64;
+            --hill-back: #7f96b8; --grass-top: #a9bbd3; --grass-bot: #6c819f;
+            --sun: #e2e8f0; --sun-glow: rgba(226, 232, 240, 0.22);
+            --patch: rgba(255, 255, 255, 0.12);
+            --mound: rgba(255, 255, 255, 0.55);
+            --stars: radial-gradient(1.4px 1.4px at 9% 16px,#fff,transparent),radial-gradient(1px 1px at 21% 44px,#fff,transparent),radial-gradient(1.6px 1.6px at 33% 22px,#fff,transparent),radial-gradient(1px 1px at 47% 52px,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 14px,#fff,transparent),radial-gradient(1px 1px at 69% 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26px,#fff,transparent),radial-gradient(1px 1px at 90% 56px,#fff,transparent);
+        }
+#v-profile .forest-ground-wrap::before,#v-profile.forest-ground-wrap::before,#settings .forest-ground-wrap::before,#settings.forest-ground-wrap::before,#signInModal .forest-ground-wrap::before,#signInModal.forest-ground-wrap::before,#editProfileModal .forest-ground-wrap::before,#editProfileModal.forest-ground-wrap::before{
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            display: none;
+            background-repeat: repeat;
+            animation: particleFall var(--p-speed, 12s) linear infinite;
+        }
+html[data-season="winter"] #v-profile .forest-ground-wrap::before,html[data-season="winter"] #settings .forest-ground-wrap::before,html[data-season="winter"] #signInModal .forest-ground-wrap::before,html[data-season="winter"] #editProfileModal .forest-ground-wrap::before{
+            display: block;
+            --p-dx: 40px; --p-dy: 200px; --p-speed: 10s;
+            background-size: 220px 200px;
+            background-image:
+                radial-gradient(2.6px 2.6px at 20px 30px, #fff 55%, transparent 100%),
+                radial-gradient(2px 2px at 85px 120px, #fff 55%, transparent 100%),
+                radial-gradient(3.2px 3.2px at 150px 60px, #fff 55%, transparent 100%),
+                radial-gradient(2px 2px at 195px 165px, #fff 55%, transparent 100%),
+                radial-gradient(1.6px 1.6px at 120px 10px, #fff 55%, transparent 100%);
+            filter: drop-shadow(0 0 2px rgba(120, 150, 190, 0.5));
+        }
+html[data-season="spring"] #v-profile .forest-ground-wrap::before,html[data-season="spring"] #settings .forest-ground-wrap::before,html[data-season="spring"] #signInModal .forest-ground-wrap::before,html[data-season="spring"] #editProfileModal .forest-ground-wrap::before{
+            display: block;
+            --p-dx: 240px; --p-dy: 220px; --p-speed: 16s;
+            background-size: 240px 220px;
+            background-image:
+                radial-gradient(ellipse 5px 3px at 30px 40px, #f9a8d4 60%, transparent 100%),
+                radial-gradient(ellipse 4px 2.5px at 110px 130px, #fbcfe8 60%, transparent 100%),
+                radial-gradient(ellipse 5px 3px at 180px 70px, #f472b6 60%, transparent 100%),
+                radial-gradient(ellipse 4px 2.5px at 215px 190px, #fce7f3 60%, transparent 100%);
+        }
+html[data-season="autumn"] #v-profile .forest-ground-wrap::before,html[data-season="autumn"] #settings .forest-ground-wrap::before,html[data-season="autumn"] #signInModal .forest-ground-wrap::before,html[data-season="autumn"] #editProfileModal .forest-ground-wrap::before{
+            display: block;
+            --p-dx: 260px; --p-dy: 230px; --p-speed: 15s;
+            background-size: 260px 230px;
+            background-image:
+                radial-gradient(ellipse 6px 3.5px at 40px 30px, #f97316 60%, transparent 100%),
+                radial-gradient(ellipse 5px 3px at 120px 150px, #dc2626 60%, transparent 100%),
+                radial-gradient(ellipse 6px 3.5px at 200px 80px, #f59e0b 60%, transparent 100%),
+                radial-gradient(ellipse 5px 3px at 235px 200px, #b45309 60%, transparent 100%);
+        }
+html[data-season="summer"] #v-profile .forest-ground-wrap::before,html[data-season="summer"] #settings .forest-ground-wrap::before,html[data-season="summer"] #signInModal .forest-ground-wrap::before,html[data-season="summer"] #editProfileModal .forest-ground-wrap::before{
+            display: block;
+            --p-dx: 0px; --p-dy: -240px; --p-speed: 20s;
+            background-size: 260px 240px;
+            background-image:
+                radial-gradient(3px 3px at 50px 60px, rgba(253, 230, 138, 0.95), transparent 100%),
+                radial-gradient(2.5px 2.5px at 160px 150px, rgba(253, 230, 138, 0.8), transparent 100%),
+                radial-gradient(3px 3px at 220px 40px, rgba(254, 249, 195, 0.9), transparent 100%),
+                radial-gradient(2px 2px at 90px 210px, rgba(253, 230, 138, 0.8), transparent 100%);
+            filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.8));
+        }
+@keyframes particleFall{
+            to { background-position: var(--p-dx, 0px) var(--p-dy, 200px); }
+        }
+#v-profile .forest,#v-profile.forest,#settings .forest,#settings.forest,#signInModal .forest,#signInModal.forest,#editProfileModal .forest,#editProfileModal.forest{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+            justify-items: center;
+            align-items: end;
+            gap: 18px 8px;
+            min-height: 96px;
+            max-height: 440px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 6px 4px 4px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+        }
+#v-profile .forest::-webkit-scrollbar,#v-profile.forest::-webkit-scrollbar,#settings .forest::-webkit-scrollbar,#settings.forest::-webkit-scrollbar,#signInModal .forest::-webkit-scrollbar,#signInModal.forest::-webkit-scrollbar,#editProfileModal .forest::-webkit-scrollbar,#editProfileModal.forest::-webkit-scrollbar{ width: 6px; }
+#v-profile .forest::-webkit-scrollbar-thumb,#v-profile.forest::-webkit-scrollbar-thumb,#settings .forest::-webkit-scrollbar-thumb,#settings.forest::-webkit-scrollbar-thumb,#signInModal .forest::-webkit-scrollbar-thumb,#signInModal.forest::-webkit-scrollbar-thumb,#editProfileModal .forest::-webkit-scrollbar-thumb,#editProfileModal.forest::-webkit-scrollbar-thumb{ background: rgba(255, 255, 255, 0.35); border-radius: 6px; }
+#v-profile .tree-plot-item,#v-profile.tree-plot-item,#settings .tree-plot-item,#settings.tree-plot-item,#signInModal .tree-plot-item,#signInModal.tree-plot-item,#editProfileModal .tree-plot-item,#editProfileModal.tree-plot-item{
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 2px 4px 0;
+            border-radius: 10px;
+            transition: transform 0.18s ease;
+            animation: treePop 0.45s ease both;
+        }
+#v-profile .tree-plot-item:nth-child(3n + 2),#v-profile.tree-plot-item:nth-child(3n + 2),#settings .tree-plot-item:nth-child(3n + 2),#settings.tree-plot-item:nth-child(3n + 2),#signInModal .tree-plot-item:nth-child(3n + 2),#signInModal.tree-plot-item:nth-child(3n + 2),#editProfileModal .tree-plot-item:nth-child(3n + 2),#editProfileModal.tree-plot-item:nth-child(3n + 2){ margin-top: 12px; }
+#v-profile .tree-plot-item:nth-child(5n + 4),#v-profile.tree-plot-item:nth-child(5n + 4),#settings .tree-plot-item:nth-child(5n + 4),#settings.tree-plot-item:nth-child(5n + 4),#signInModal .tree-plot-item:nth-child(5n + 4),#signInModal.tree-plot-item:nth-child(5n + 4),#editProfileModal .tree-plot-item:nth-child(5n + 4),#editProfileModal.tree-plot-item:nth-child(5n + 4){ margin-top: 5px; }
+#v-profile .tree-plot-item::before,#v-profile.tree-plot-item::before,#settings .tree-plot-item::before,#settings.tree-plot-item::before,#signInModal .tree-plot-item::before,#signInModal.tree-plot-item::before,#editProfileModal .tree-plot-item::before,#editProfileModal.tree-plot-item::before{
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 19px;
+            width: 40px;
+            height: 9px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse at center, var(--mound), transparent 70%);
+            z-index: 0;
+        }
+#v-profile .tree-plot-item:hover,#v-profile.tree-plot-item:hover,#settings .tree-plot-item:hover,#settings.tree-plot-item:hover,#signInModal .tree-plot-item:hover,#signInModal.tree-plot-item:hover,#editProfileModal .tree-plot-item:hover,#editProfileModal.tree-plot-item:hover,#v-profile .tree-plot-item:focus,#v-profile.tree-plot-item:focus,#settings .tree-plot-item:focus,#settings.tree-plot-item:focus,#signInModal .tree-plot-item:focus,#signInModal.tree-plot-item:focus,#editProfileModal .tree-plot-item:focus,#editProfileModal.tree-plot-item:focus{
+            outline: 0;
+            transform: translateY(-5px) scale(1.06);
+            z-index: 3;
+        }
+#v-profile .tree-plot-item:focus-visible,#v-profile.tree-plot-item:focus-visible,#settings .tree-plot-item:focus-visible,#settings.tree-plot-item:focus-visible,#signInModal .tree-plot-item:focus-visible,#signInModal.tree-plot-item:focus-visible,#editProfileModal .tree-plot-item:focus-visible,#editProfileModal.tree-plot-item:focus-visible{
+            box-shadow: 0 0 0 2px var(--accent-sky);
+        }
+#v-profile .tree-plot-item svg,#v-profile.tree-plot-item svg,#settings .tree-plot-item svg,#settings.tree-plot-item svg,#signInModal .tree-plot-item svg,#signInModal.tree-plot-item svg,#editProfileModal .tree-plot-item svg,#editProfileModal.tree-plot-item svg{
+            position: relative;
+            z-index: 1;
+            width: clamp(44px, 5vw, 54px);
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
+        }
+#v-profile .tree-min-badge,#v-profile.tree-min-badge,#settings .tree-min-badge,#settings.tree-min-badge,#signInModal .tree-min-badge,#signInModal.tree-min-badge,#editProfileModal .tree-min-badge,#editProfileModal.tree-min-badge{
+            position: relative;
+            z-index: 1;
+            margin-top: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #fff;
+            background: rgba(11, 18, 32, 0.55);
+            backdrop-filter: blur(4px);
+            border-radius: 999px;
+            padding: 3px 8px;
+            white-space: nowrap;
+        }
+#v-profile .forest-empty,#v-profile.forest-empty,#settings .forest-empty,#settings.forest-empty,#signInModal .forest-empty,#signInModal.forest-empty,#editProfileModal .forest-empty,#editProfileModal.forest-empty{
+            grid-column: 1 / -1;
+            justify-self: center;
+            text-align: center;
+            color: #fff;
+            background: rgba(11, 18, 32, 0.5);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 10px 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            max-width: 100%;
+        }
+#v-profile .side-col,#v-profile.side-col,#settings .side-col,#settings.side-col,#signInModal .side-col,#signInModal.side-col,#editProfileModal .side-col,#editProfileModal.side-col{
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+        }
+#v-profile .side-col .forest-card,#v-profile.side-col .forest-card,#settings .side-col .forest-card,#settings.side-col .forest-card,#signInModal .side-col .forest-card,#signInModal.side-col .forest-card,#editProfileModal .side-col .forest-card,#editProfileModal.side-col .forest-card{
+            margin-top: 0;
+        }
+#v-profile .forest-day,#v-profile.forest-day,#settings .forest-day,#settings.forest-day,#signInModal .forest-day,#signInModal.forest-day,#editProfileModal .forest-day,#editProfileModal.forest-day{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+#v-profile .cal-controls,#v-profile.cal-controls,#settings .cal-controls,#settings.cal-controls,#signInModal .cal-controls,#signInModal.cal-controls,#editProfileModal .cal-controls,#editProfileModal.cal-controls{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+#v-profile .view-switch,#v-profile.view-switch,#settings .view-switch,#settings.view-switch,#signInModal .view-switch,#signInModal.view-switch,#editProfileModal .view-switch,#editProfileModal.view-switch{
+            display: inline-flex;
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+#v-profile .view-switch button,#v-profile.view-switch button,#settings .view-switch button,#settings.view-switch button,#signInModal .view-switch button,#signInModal.view-switch button,#editProfileModal .view-switch button,#editProfileModal.view-switch button{
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+#v-profile .view-switch button.active,#v-profile.view-switch button.active,#settings .view-switch button.active,#settings.view-switch button.active,#signInModal .view-switch button.active,#signInModal.view-switch button.active,#editProfileModal .view-switch button.active,#editProfileModal.view-switch button.active{
+            background: var(--card-bg);
+            color: var(--accent-sky);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+#v-profile .cal-cell,#v-profile.cal-cell,#settings .cal-cell,#settings.cal-cell,#signInModal .cal-cell,#signInModal.cal-cell,#editProfileModal .cal-cell,#editProfileModal.cal-cell{
+            cursor: pointer;
+            text-align: left;
+            position: relative;
+            background: color-mix(in srgb, #38bdf8 calc(var(--heat, 0) * 38%), var(--in));
+        }
+#v-profile .cal-cell.blank,#v-profile.cal-cell.blank,#settings .cal-cell.blank,#settings.cal-cell.blank,#signInModal .cal-cell.blank,#signInModal.cal-cell.blank,#editProfileModal .cal-cell.blank,#editProfileModal.cal-cell.blank{
+            background: transparent;
+            border-color: transparent;
+            cursor: default;
+        }
+#v-profile .cal-cell.sel,#v-profile.cal-cell.sel,#settings .cal-cell.sel,#settings.cal-cell.sel,#signInModal .cal-cell.sel,#signInModal.cal-cell.sel,#editProfileModal .cal-cell.sel,#editProfileModal.cal-cell.sel{
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, .35), 0 0 22px -6px rgba(56, 189, 248, .8);
+        }
+#v-profile .cal-min,#v-profile.cal-min,#settings .cal-min,#settings.cal-min,#signInModal .cal-min,#signInModal.cal-min,#editProfileModal .cal-min,#editProfileModal.cal-min{
+            margin-top: 4px;
+            font-size: clamp(.56rem, 2.3vw, .74rem);
+            font-weight: 700;
+            color: var(--accent-sky);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+#v-profile .cal-tree,#v-profile.cal-tree,#settings .cal-tree,#settings.cal-tree,#signInModal .cal-tree,#signInModal.cal-tree,#editProfileModal .cal-tree,#editProfileModal.cal-tree{
+            font-size: .62rem;
+            opacity: .85;
+        }
+#v-profile .month-graph-box,#v-profile.month-graph-box,#settings .month-graph-box,#settings.month-graph-box,#signInModal .month-graph-box,#signInModal.month-graph-box,#editProfileModal .month-graph-box,#editProfileModal.month-graph-box{
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+        }
+#v-profile .month-graph-meta,#v-profile.month-graph-meta,#settings .month-graph-meta,#settings.month-graph-meta,#signInModal .month-graph-meta,#signInModal.month-graph-meta,#editProfileModal .month-graph-meta,#editProfileModal.month-graph-meta{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+#v-profile .month-graph-meta strong,#v-profile.month-graph-meta strong,#settings .month-graph-meta strong,#settings.month-graph-meta strong,#signInModal .month-graph-meta strong,#signInModal.month-graph-meta strong,#editProfileModal .month-graph-meta strong,#editProfileModal.month-graph-meta strong{
+            color: var(--accent-sky);
+        }
+#v-profile .month-bars-scroll,#v-profile.month-bars-scroll,#settings .month-bars-scroll,#settings.month-bars-scroll,#signInModal .month-bars-scroll,#signInModal.month-bars-scroll,#editProfileModal .month-bars-scroll,#editProfileModal.month-bars-scroll{
+            max-width: 100%;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+#v-profile .month-bars,#v-profile.month-bars,#settings .month-bars,#settings.month-bars,#signInModal .month-bars,#signInModal.month-bars,#editProfileModal .month-bars,#editProfileModal.month-bars{
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(22px, 1fr);
+            gap: 6px;
+            align-items: end;
+            height: 185px;
+            padding: 24px 4px 8px;
+            border-bottom: 1px solid var(--border-color);
+            min-width: 520px;
+        }
+#v-profile .month-bar-col,#v-profile.month-bar-col,#settings .month-bar-col,#settings.month-bar-col,#signInModal .month-bar-col,#signInModal.month-bar-col,#editProfileModal .month-bar-col,#editProfileModal.month-bar-col{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+        }
+#v-profile .month-bar-val,#v-profile.month-bar-val,#settings .month-bar-val,#settings.month-bar-val,#signInModal .month-bar-val,#signInModal.month-bar-val,#editProfileModal .month-bar-val,#editProfileModal.month-bar-val{
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: var(--accent-sky);
+            margin-bottom: 4px;
+            white-space: nowrap;
+        }
+#v-profile .month-bar-fill,#v-profile.month-bar-fill,#settings .month-bar-fill,#settings.month-bar-fill,#signInModal .month-bar-fill,#signInModal.month-bar-fill,#editProfileModal .month-bar-fill,#editProfileModal.month-bar-fill{
+            width: 100%;
+            max-width: 18px;
+            min-height: 3px;
+            border-radius: 6px 6px 2px 2px;
+            background: linear-gradient(180deg, var(--accent-sky) 0%, var(--accent-blue) 100%);
+            transition: height 0.25s ease, filter 0.15s ease;
+            opacity: 0.85;
+        }
+#v-profile .month-bar-col.empty .month-bar-fill,#v-profile.month-bar-col.empty .month-bar-fill,#settings .month-bar-col.empty .month-bar-fill,#settings.month-bar-col.empty .month-bar-fill,#signInModal .month-bar-col.empty .month-bar-fill,#signInModal.month-bar-col.empty .month-bar-fill,#editProfileModal .month-bar-col.empty .month-bar-fill,#editProfileModal.month-bar-col.empty .month-bar-fill{
+            height: 3px !important;
+            background: rgba(148, 163, 184, 0.22);
+            opacity: 1;
+        }
+#v-profile .month-bar-col.selected .month-bar-fill,#v-profile.month-bar-col.selected .month-bar-fill,#settings .month-bar-col.selected .month-bar-fill,#settings.month-bar-col.selected .month-bar-fill,#signInModal .month-bar-col.selected .month-bar-fill,#signInModal.month-bar-col.selected .month-bar-fill,#editProfileModal .month-bar-col.selected .month-bar-fill,#editProfileModal.month-bar-col.selected .month-bar-fill{
+            outline: 2px solid var(--accent-amber);
+            opacity: 1;
+            filter: brightness(1.15);
+        }
+#v-profile .month-bar-col:hover .month-bar-fill,#v-profile.month-bar-col:hover .month-bar-fill,#settings .month-bar-col:hover .month-bar-fill,#settings.month-bar-col:hover .month-bar-fill,#signInModal .month-bar-col:hover .month-bar-fill,#signInModal.month-bar-col:hover .month-bar-fill,#editProfileModal .month-bar-col:hover .month-bar-fill,#editProfileModal.month-bar-col:hover .month-bar-fill{
+            opacity: 1;
+            filter: brightness(1.15);
+        }
+#v-profile .month-bar-day,#v-profile.month-bar-day,#settings .month-bar-day,#settings.month-bar-day,#signInModal .month-bar-day,#signInModal.month-bar-day,#editProfileModal .month-bar-day,#editProfileModal.month-bar-day{
+            margin-top: 6px;
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+#v-profile .month-bar-col.selected .month-bar-day,#v-profile.month-bar-col.selected .month-bar-day,#settings .month-bar-col.selected .month-bar-day,#settings.month-bar-col.selected .month-bar-day,#signInModal .month-bar-col.selected .month-bar-day,#signInModal.month-bar-col.selected .month-bar-day,#editProfileModal .month-bar-col.selected .month-bar-day,#editProfileModal.month-bar-col.selected .month-bar-day{
+            color: var(--accent-amber);
+        }
+#v-profile .settings-hint,#v-profile.settings-hint,#settings .settings-hint,#settings.settings-hint,#signInModal .settings-hint,#signInModal.settings-hint,#editProfileModal .settings-hint,#editProfileModal.settings-hint{
+            font-size: .75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+#v-profile .avatar-large.has-img,#v-profile.avatar-large.has-img,#settings .avatar-large.has-img,#settings.avatar-large.has-img,#signInModal .avatar-large.has-img,#signInModal.avatar-large.has-img,#editProfileModal .avatar-large.has-img,#editProfileModal.avatar-large.has-img,#v-profile .user-avatar.has-img,#v-profile.user-avatar.has-img,#settings .user-avatar.has-img,#settings.user-avatar.has-img,#signInModal .user-avatar.has-img,#signInModal.user-avatar.has-img,#editProfileModal .user-avatar.has-img,#editProfileModal.user-avatar.has-img{
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: transparent;
+        }
+#v-profile .btn-edit,#v-profile.btn-edit,#settings .btn-edit,#settings.btn-edit,#signInModal .btn-edit,#signInModal.btn-edit,#editProfileModal .btn-edit,#editProfileModal.btn-edit{
+            background: var(--card-inner);
+            color: var(--text-main);
+        }
+#v-profile .btn-edit:hover,#v-profile.btn-edit:hover,#settings .btn-edit:hover,#settings.btn-edit:hover,#signInModal .btn-edit:hover,#signInModal.btn-edit:hover,#editProfileModal .btn-edit:hover,#editProfileModal.btn-edit:hover{
+            border-color: var(--accent-sky);
+            color: var(--accent-sky);
+        }
+#v-profile .edit-avatar-row,#v-profile.edit-avatar-row,#settings .edit-avatar-row,#settings.edit-avatar-row,#signInModal .edit-avatar-row,#signInModal.edit-avatar-row,#editProfileModal .edit-avatar-row,#editProfileModal.edit-avatar-row{
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+#v-profile .edit-avatar-row .avatar-large,#v-profile.edit-avatar-row .avatar-large,#settings .edit-avatar-row .avatar-large,#settings.edit-avatar-row .avatar-large,#signInModal .edit-avatar-row .avatar-large,#signInModal.edit-avatar-row .avatar-large,#editProfileModal .edit-avatar-row .avatar-large,#editProfileModal.edit-avatar-row .avatar-large{
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+#v-profile .edit-avatar-actions,#v-profile.edit-avatar-actions,#settings .edit-avatar-actions,#settings.edit-avatar-actions,#signInModal .edit-avatar-actions,#signInModal.edit-avatar-actions,#editProfileModal .edit-avatar-actions,#editProfileModal.edit-avatar-actions{
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
+        }
+#v-profile .edit-avatar-actions .modal-btn,#v-profile.edit-avatar-actions .modal-btn,#settings .edit-avatar-actions .modal-btn,#settings.edit-avatar-actions .modal-btn,#signInModal .edit-avatar-actions .modal-btn,#signInModal.edit-avatar-actions .modal-btn,#editProfileModal .edit-avatar-actions .modal-btn,#editProfileModal.edit-avatar-actions .modal-btn{
+            background: var(--card-inner);
+            color: var(--text-main);
+        }
+#v-profile .edit-avatar-actions .modal-btn:hover,#v-profile.edit-avatar-actions .modal-btn:hover,#settings .edit-avatar-actions .modal-btn:hover,#settings.edit-avatar-actions .modal-btn:hover,#signInModal .edit-avatar-actions .modal-btn:hover,#signInModal.edit-avatar-actions .modal-btn:hover,#editProfileModal .edit-avatar-actions .modal-btn:hover,#editProfileModal.edit-avatar-actions .modal-btn:hover{
+            border-color: var(--accent-sky);
+        }
+#v-profile .edit-avatar-actions .btn-link,#v-profile.edit-avatar-actions .btn-link,#settings .edit-avatar-actions .btn-link,#settings.edit-avatar-actions .btn-link,#signInModal .edit-avatar-actions .btn-link,#signInModal.edit-avatar-actions .btn-link,#editProfileModal .edit-avatar-actions .btn-link,#editProfileModal.edit-avatar-actions .btn-link{
+            background: none;
+            border: 0;
+            padding: 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-decoration: underline;
+        }
+#v-profile .feedback-box,#v-profile.feedback-box,#settings .feedback-box,#settings.feedback-box,#signInModal .feedback-box,#signInModal.feedback-box,#editProfileModal .feedback-box,#editProfileModal.feedback-box{
+            width: 100%;
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+#v-profile .feedback-hint,#v-profile.feedback-hint,#settings .feedback-hint,#settings.feedback-hint,#signInModal .feedback-hint,#signInModal.feedback-hint,#editProfileModal .feedback-hint,#editProfileModal.feedback-hint{
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.45;
+        }
+#v-profile .feedback-actions,#v-profile.feedback-actions,#settings .feedback-actions,#settings.feedback-actions,#signInModal .feedback-actions,#signInModal.feedback-actions,#editProfileModal .feedback-actions,#editProfileModal.feedback-actions{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+#v-profile .feedback-status,#v-profile.feedback-status,#settings .feedback-status,#settings.feedback-status,#signInModal .feedback-status,#signInModal.feedback-status,#editProfileModal .feedback-status,#editProfileModal.feedback-status{
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+@keyframes treePop{
+            from { opacity: 0; transform: scale(0.4); }
+            to { opacity: 1; transform: none; }
+        }
+#v-profile .profile-wrapper,#v-profile.profile-wrapper,#settings .profile-wrapper,#settings.profile-wrapper,#signInModal .profile-wrapper,#signInModal.profile-wrapper,#editProfileModal .profile-wrapper,#editProfileModal.profile-wrapper{
+            gap: 18px;
+            padding: 16px clamp(16px, 6vw, 110px) 24px;   
+            zoom: 0.88;                                    
+        }
+#v-profile .user-card,#v-profile.user-card,#settings .user-card,#settings.user-card,#signInModal .user-card,#signInModal.user-card,#editProfileModal .user-card,#editProfileModal.user-card{ padding: 20px; }
+#v-profile .avatar-large,#v-profile.avatar-large,#settings .avatar-large,#settings.avatar-large,#signInModal .avatar-large,#signInModal.avatar-large,#editProfileModal .avatar-large,#editProfileModal.avatar-large{ width: 76px; height: 76px; font-size: 2rem; margin-bottom: 12px; }
+#v-profile .user-name,#v-profile.user-name,#settings .user-name,#settings.user-name,#signInModal .user-name,#signInModal.user-name,#editProfileModal .user-name,#editProfileModal.user-name{ font-size: 1.2rem; }
+#v-profile .user-email,#v-profile.user-email,#settings .user-email,#settings.user-email,#signInModal .user-email,#signInModal.user-email,#editProfileModal .user-email,#editProfileModal.user-email{ font-size: 0.82rem; margin-bottom: 14px; }
+#v-profile .profile-btn,#v-profile.profile-btn,#settings .profile-btn,#settings.profile-btn,#signInModal .profile-btn,#signInModal.profile-btn,#editProfileModal .profile-btn,#editProfileModal.profile-btn{ padding: 8px; font-size: 0.82rem; }
+#v-profile .side-col,#v-profile.side-col,#settings .side-col,#settings.side-col,#signInModal .side-col,#signInModal.side-col,#editProfileModal .side-col,#editProfileModal.side-col{ gap: 12px; }
+#v-profile .forest-card,#v-profile.forest-card,#settings .forest-card,#settings.forest-card,#signInModal .forest-card,#signInModal.forest-card,#editProfileModal .forest-card,#editProfileModal.forest-card{ padding: 14px 16px; margin-top: 12px; border-radius: 12px; }
+#v-profile .forest-head,#v-profile.forest-head,#settings .forest-head,#settings.forest-head,#signInModal .forest-head,#signInModal.forest-head,#editProfileModal .forest-head,#editProfileModal.forest-head{ gap: 8px; margin-bottom: 10px; }
+#v-profile .forest-title,#v-profile.forest-title,#settings .forest-title,#settings.forest-title,#signInModal .forest-title,#signInModal.forest-title,#editProfileModal .forest-title,#editProfileModal.forest-title{ font-size: 0.95rem; }
+#v-profile .forest-tab-btn,#v-profile.forest-tab-btn,#settings .forest-tab-btn,#settings.forest-tab-btn,#signInModal .forest-tab-btn,#signInModal.forest-tab-btn,#editProfileModal .forest-tab-btn,#editProfileModal.forest-tab-btn{ font-size: 0.74rem; padding: 5px 10px; }
+#v-profile .view-switch button,#v-profile.view-switch button,#settings .view-switch button,#settings.view-switch button,#signInModal .view-switch button,#signInModal.view-switch button,#editProfileModal .view-switch button,#editProfileModal.view-switch button{ font-size: 0.72rem; padding: 4px 9px; }
+#v-profile .forest-nav button,#v-profile.forest-nav button,#settings .forest-nav button,#settings.forest-nav button,#signInModal .forest-nav button,#signInModal.forest-nav button,#editProfileModal .forest-nav button,#editProfileModal.forest-nav button{ padding: 4px 10px; font-size: 1rem; }
+#v-profile .forest-nav span,#v-profile.forest-nav span,#settings .forest-nav span,#settings.forest-nav span,#signInModal .forest-nav span,#signInModal.forest-nav span,#editProfileModal .forest-nav span,#editProfileModal.forest-nav span{ font-size: 0.78rem; min-width: 100px; }
+#v-profile .forest-session-banner,#v-profile.forest-session-banner,#settings .forest-session-banner,#settings.forest-session-banner,#signInModal .forest-session-banner,#signInModal.forest-session-banner,#editProfileModal .forest-session-banner,#editProfileModal.forest-session-banner{ padding: 9px 14px; margin-bottom: 10px; border-radius: 12px; }
+#v-profile .forest-stat-main,#v-profile.forest-stat-main,#settings .forest-stat-main,#settings.forest-stat-main,#signInModal .forest-stat-main,#signInModal.forest-stat-main,#editProfileModal .forest-stat-main,#editProfileModal.forest-stat-main{ font-size: 1.2rem; }
+#v-profile .forest-stat-sub,#v-profile.forest-stat-sub,#settings .forest-stat-sub,#settings.forest-stat-sub,#signInModal .forest-stat-sub,#signInModal.forest-stat-sub,#editProfileModal .forest-stat-sub,#editProfileModal.forest-stat-sub{ font-size: 0.7rem; padding: 2px 8px; }
+#v-profile .forest-stat-scope,#v-profile.forest-stat-scope,#settings .forest-stat-scope,#settings.forest-stat-scope,#signInModal .forest-stat-scope,#signInModal.forest-stat-scope,#editProfileModal .forest-stat-scope,#editProfileModal.forest-stat-scope{ font-size: 0.74rem; }
+#v-profile .forest-ground-wrap,#v-profile.forest-ground-wrap,#settings .forest-ground-wrap,#settings.forest-ground-wrap,#signInModal .forest-ground-wrap,#signInModal.forest-ground-wrap,#editProfileModal .forest-ground-wrap,#editProfileModal.forest-ground-wrap{ border-radius: 14px; }
+#v-profile .forest-ground-stage,#v-profile.forest-ground-stage,#settings .forest-ground-stage,#settings.forest-ground-stage,#signInModal .forest-ground-stage,#signInModal.forest-ground-stage,#editProfileModal .forest-ground-stage,#editProfileModal.forest-ground-stage{ min-height: 170px; padding-top: 84px; padding-bottom: 18px; }
+#v-profile .forest,#v-profile.forest,#settings .forest,#settings.forest,#signInModal .forest,#signInModal.forest,#editProfileModal .forest,#editProfileModal.forest{ max-height: 340px; gap: 14px 6px; }
+#v-profile .tree-plot-item svg,#v-profile.tree-plot-item svg,#settings .tree-plot-item svg,#settings.tree-plot-item svg,#signInModal .tree-plot-item svg,#signInModal.tree-plot-item svg,#editProfileModal .tree-plot-item svg,#editProfileModal.tree-plot-item svg{ width: clamp(38px, 4vw, 46px); }
+#v-profile .tree-min-badge,#v-profile.tree-min-badge,#settings .tree-min-badge,#settings.tree-min-badge,#signInModal .tree-min-badge,#signInModal.tree-min-badge,#editProfileModal .tree-min-badge,#editProfileModal.tree-min-badge{ font-size: 0.62rem; padding: 2px 7px; }
+#v-profile .cal-cell,#v-profile.cal-cell,#settings .cal-cell,#settings.cal-cell,#signInModal .cal-cell,#signInModal.cal-cell,#editProfileModal .cal-cell,#editProfileModal.cal-cell{ min-height: clamp(40px, 5vw, 64px); padding: 4px 5px; }
+#v-profile .month-graph-box,#v-profile.month-graph-box,#settings .month-graph-box,#settings.month-graph-box,#signInModal .month-graph-box,#signInModal.month-graph-box,#editProfileModal .month-graph-box,#editProfileModal.month-graph-box{ padding: 12px; }
+#v-profile .month-bars,#v-profile.month-bars,#settings .month-bars,#settings.month-bars,#signInModal .month-bars,#signInModal.month-bars,#editProfileModal .month-bars,#editProfileModal.month-bars{ height: 150px; }
+#v-profile .user-card,#v-profile.user-card,#settings .user-card,#settings.user-card,#signInModal .user-card,#signInModal.user-card,#editProfileModal .user-card,#editProfileModal.user-card{ padding: 24px 20px; }
+#v-profile .avatar-large,#v-profile.avatar-large,#settings .avatar-large,#settings.avatar-large,#signInModal .avatar-large,#signInModal.avatar-large,#editProfileModal .avatar-large,#editProfileModal.avatar-large{ width: 84px; height: 84px; font-size: 2.2rem; }
+#v-profile .user-name,#v-profile.user-name,#settings .user-name,#settings.user-name,#signInModal .user-name,#signInModal.user-name,#editProfileModal .user-name,#editProfileModal.user-name{ font-size: 1.5rem; }
+#v-profile .user-email,#v-profile.user-email,#settings .user-email,#settings.user-email,#signInModal .user-email,#signInModal.user-email,#editProfileModal .user-email,#editProfileModal.user-email{ font-size: 1rem; margin-bottom: 18px; }
+#v-profile .profile-btn,#v-profile.profile-btn,#settings .profile-btn,#settings.profile-btn,#signInModal .profile-btn,#signInModal.profile-btn,#editProfileModal .profile-btn,#editProfileModal.profile-btn{ padding: 11px; font-size: 1rem; }
+#v-profile .set-row label,#v-profile.set-row label,#settings .set-row label,#settings.set-row label,#signInModal .set-row label,#signInModal.set-row label,#editProfileModal .set-row label,#editProfileModal.set-row label{ font-size: 1rem; }
+#v-profile .seg button,#v-profile.seg button,#settings .seg button,#settings.seg button,#signInModal .seg button,#signInModal.seg button,#editProfileModal .seg button,#editProfileModal.seg button{ font-size: 0.92rem; }
+#v-profile .settings-hint,#v-profile.settings-hint,#settings .settings-hint,#settings.settings-hint,#signInModal .settings-hint,#signInModal.settings-hint,#editProfileModal .settings-hint,#editProfileModal.settings-hint,#v-profile .feedback-hint,#v-profile.feedback-hint,#settings .feedback-hint,#settings.feedback-hint,#signInModal .feedback-hint,#signInModal.feedback-hint,#editProfileModal .feedback-hint,#editProfileModal.feedback-hint{ font-size: 0.88rem; }
+#v-profile .feedback-status,#v-profile.feedback-status,#settings .feedback-status,#settings.feedback-status,#signInModal .feedback-status,#signInModal.feedback-status,#editProfileModal .feedback-status,#editProfileModal.feedback-status{ font-size: 0.92rem; }
+#v-profile .form-label,#v-profile.form-label,#settings .form-label,#settings.form-label,#signInModal .form-label,#signInModal.form-label,#editProfileModal .form-label,#editProfileModal.form-label{ font-size: 0.95rem; }
+#v-profile .form-input,#v-profile.form-input,#settings .form-input,#settings.form-input,#signInModal .form-input,#signInModal.form-input,#editProfileModal .form-input,#editProfileModal.form-input,#v-profile .feedback-box,#v-profile.feedback-box,#settings .feedback-box,#settings.feedback-box,#signInModal .feedback-box,#signInModal.feedback-box,#editProfileModal .feedback-box,#editProfileModal.feedback-box{ font-size: 1rem; }
+#v-profile .modal-btn,#v-profile.modal-btn,#settings .modal-btn,#settings.modal-btn,#signInModal .modal-btn,#signInModal.modal-btn,#editProfileModal .modal-btn,#editProfileModal.modal-btn{ font-size: 1rem; padding: 9px 18px; }
+#v-profile .forest-card,#v-profile.forest-card,#settings .forest-card,#settings.forest-card,#signInModal .forest-card,#signInModal.forest-card,#editProfileModal .forest-card,#editProfileModal.forest-card{ padding: 20px 22px; margin-top: 16px; }
+#v-profile .forest-head,#v-profile.forest-head,#settings .forest-head,#settings.forest-head,#signInModal .forest-head,#signInModal.forest-head,#editProfileModal .forest-head,#editProfileModal.forest-head{ margin-bottom: 14px; }
+#v-profile .forest-title,#v-profile.forest-title,#settings .forest-title,#settings.forest-title,#signInModal .forest-title,#signInModal.forest-title,#editProfileModal .forest-title,#editProfileModal.forest-title{ font-size: 1.25rem; }
+#v-profile .forest-tab-btn,#v-profile.forest-tab-btn,#settings .forest-tab-btn,#settings.forest-tab-btn,#signInModal .forest-tab-btn,#signInModal.forest-tab-btn,#editProfileModal .forest-tab-btn,#editProfileModal.forest-tab-btn{ font-size: 0.92rem; padding: 8px 14px; }
+#v-profile .view-switch button,#v-profile.view-switch button,#settings .view-switch button,#settings.view-switch button,#signInModal .view-switch button,#signInModal.view-switch button,#editProfileModal .view-switch button,#editProfileModal.view-switch button{ font-size: 0.9rem; padding: 7px 13px; }
+#v-profile .forest-nav button,#v-profile.forest-nav button,#settings .forest-nav button,#settings.forest-nav button,#signInModal .forest-nav button,#signInModal.forest-nav button,#editProfileModal .forest-nav button,#editProfileModal.forest-nav button{ padding: 6px 13px; font-size: 1.2rem; }
+#v-profile .forest-nav span,#v-profile.forest-nav span,#settings .forest-nav span,#settings.forest-nav span,#signInModal .forest-nav span,#signInModal.forest-nav span,#editProfileModal .forest-nav span,#editProfileModal.forest-nav span{ font-size: 1rem; min-width: 130px; }
+#v-profile .forest-session-banner,#v-profile.forest-session-banner,#settings .forest-session-banner,#settings.forest-session-banner,#signInModal .forest-session-banner,#signInModal.forest-session-banner,#editProfileModal .forest-session-banner,#editProfileModal.forest-session-banner{ padding: 14px 18px; margin-bottom: 14px; }
+#v-profile .forest-stat-main,#v-profile.forest-stat-main,#settings .forest-stat-main,#settings.forest-stat-main,#signInModal .forest-stat-main,#signInModal.forest-stat-main,#editProfileModal .forest-stat-main,#editProfileModal.forest-stat-main{ font-size: 1.7rem; }
+#v-profile .forest-stat-sub,#v-profile.forest-stat-sub,#settings .forest-stat-sub,#settings.forest-stat-sub,#signInModal .forest-stat-sub,#signInModal.forest-stat-sub,#editProfileModal .forest-stat-sub,#editProfileModal.forest-stat-sub{ font-size: 0.88rem; padding: 3px 10px; }
+#v-profile .forest-stat-scope,#v-profile.forest-stat-scope,#settings .forest-stat-scope,#settings.forest-stat-scope,#signInModal .forest-stat-scope,#signInModal.forest-stat-scope,#editProfileModal .forest-stat-scope,#editProfileModal.forest-stat-scope{ font-size: 1rem; }
+#v-profile .forest-ground-stage,#v-profile.forest-ground-stage,#settings .forest-ground-stage,#settings.forest-ground-stage,#signInModal .forest-ground-stage,#signInModal.forest-ground-stage,#editProfileModal .forest-ground-stage,#editProfileModal.forest-ground-stage{ min-height: 250px; padding-top: 120px; padding-bottom: 24px; }
+#v-profile .forest,#v-profile.forest,#settings .forest,#settings.forest,#signInModal .forest,#signInModal.forest,#editProfileModal .forest,#editProfileModal.forest{ max-height: 440px; gap: 18px 8px; }
+#v-profile .tree-plot-item svg,#v-profile.tree-plot-item svg,#settings .tree-plot-item svg,#settings.tree-plot-item svg,#signInModal .tree-plot-item svg,#signInModal.tree-plot-item svg,#editProfileModal .tree-plot-item svg,#editProfileModal.tree-plot-item svg{ width: clamp(44px, 4.6vw, 54px); }
+#v-profile .tree-min-badge,#v-profile.tree-min-badge,#settings .tree-min-badge,#settings.tree-min-badge,#signInModal .tree-min-badge,#signInModal.tree-min-badge,#editProfileModal .tree-min-badge,#editProfileModal.tree-min-badge{ font-size: 0.8rem; padding: 3px 9px; }
+#v-profile .forest-empty,#v-profile.forest-empty,#settings .forest-empty,#settings.forest-empty,#signInModal .forest-empty,#signInModal.forest-empty,#editProfileModal .forest-empty,#editProfileModal.forest-empty{ font-size: 1rem; }
+#v-profile .cal-head,#v-profile.cal-head,#settings .cal-head,#settings.cal-head,#signInModal .cal-head,#signInModal.cal-head,#editProfileModal .cal-head,#editProfileModal.cal-head{ font-size: 0.92rem; }
+#v-profile .cal-top,#v-profile.cal-top,#settings .cal-top,#settings.cal-top,#signInModal .cal-top,#signInModal.cal-top,#editProfileModal .cal-top,#editProfileModal.cal-top{ font-size: 1rem; }
+#v-profile .cal-cell,#v-profile.cal-cell,#settings .cal-cell,#settings.cal-cell,#signInModal .cal-cell,#signInModal.cal-cell,#editProfileModal .cal-cell,#editProfileModal.cal-cell{ min-height: clamp(58px, 6.2vw, 90px); padding: 6px 7px; }
+#v-profile .cal-min,#v-profile.cal-min,#settings .cal-min,#settings.cal-min,#signInModal .cal-min,#signInModal.cal-min,#editProfileModal .cal-min,#editProfileModal.cal-min{ font-size: clamp(.7rem, 2.3vw, .92rem); }
+#v-profile .cal-tree,#v-profile.cal-tree,#settings .cal-tree,#settings.cal-tree,#signInModal .cal-tree,#signInModal.cal-tree,#editProfileModal .cal-tree,#editProfileModal.cal-tree{ font-size: .78rem; }
+#v-profile .month-graph-box,#v-profile.month-graph-box,#settings .month-graph-box,#settings.month-graph-box,#signInModal .month-graph-box,#signInModal.month-graph-box,#editProfileModal .month-graph-box,#editProfileModal.month-graph-box{ padding: 16px; }
+#v-profile .month-graph-meta,#v-profile.month-graph-meta,#settings .month-graph-meta,#settings.month-graph-meta,#signInModal .month-graph-meta,#signInModal.month-graph-meta,#editProfileModal .month-graph-meta,#editProfileModal.month-graph-meta{ font-size: 0.98rem; }
+#v-profile .month-bars,#v-profile.month-bars,#settings .month-bars,#settings.month-bars,#signInModal .month-bars,#signInModal.month-bars,#editProfileModal .month-bars,#editProfileModal.month-bars{ height: 210px; }
+#v-profile .month-bar-val,#v-profile.month-bar-val,#settings .month-bar-val,#settings.month-bar-val,#signInModal .month-bar-val,#signInModal.month-bar-val,#editProfileModal .month-bar-val,#editProfileModal.month-bar-val{ font-size: 0.78rem; }
+#v-profile .month-bar-day,#v-profile.month-bar-day,#settings .month-bar-day,#settings.month-bar-day,#signInModal .month-bar-day,#signInModal.month-bar-day,#editProfileModal .month-bar-day,#editProfileModal.month-bar-day{ font-size: 0.82rem; }

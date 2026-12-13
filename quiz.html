@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz · Smart Study Space</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/zz.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-no-guest-banner>
+<div id="phone">
+<div id="app">
+<div class="appbar">
+    <img class="ab-logo" src="logo.svg" alt="">
+    <h1 id="screenTitle">Smart Study Space</h1>
+    <span class="guest-pill" id="guestPill">Guest</span>
+    <button class="pomo-btn-icon" id="openPomoBtn" type="button" aria-label="Pomodoro"><svg class="ic"><use href="#i-timer"/></svg><span id="headerTimerBadge">25:00</span></button>
+    <a class="ab-profile" href="profile.html" aria-label="Profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a><span id="userAvatar" hidden></span>
+  </div>
+
+  
+<div id="views">
+<section class="scr on" id="v-quiz"><div class="app-container">
+        <!-- Sets dashboard -->
+        <div id="dashboard-view" class="view active">
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="openCreateSetModal()">+ Create Set</button>
+            </div>
+            <div class="sets-grid" id="sets-grid"></div>
+        </div>
+
+        <!-- Set detail -->
+        <div id="detail-view" class="view">
+            <button class="btn btn-secondary" onclick="exitSetDetail()" style="margin-bottom: 1rem;">← Back to Sets</button>
+            <div class="set-header-box">
+                <h2 id="detail-title">Set Title</h2>
+                <p id="detail-desc" style="color: var(--text-muted);">Description goes here</p>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openStudyModal('pool')">Study</button>
+                    <button class="btn btn-secondary" onclick="openEditCards()">Add/Edit Cards</button>
+                </div>
+            </div>
+
+            <div class="set-controls-bar">
+                <div class="filter-tabs" style="margin-top: 0;">
+                    <button class="filter-tab active" onclick="setCardFilter('all', this)" id="tab-all">All (<span id="count-all">0</span>)</button>
+                    <button class="filter-tab" onclick="setCardFilter('not-memorized', this)" id="tab-not-memorized">Not Memorized (<span id="count-not-memorized">0</span>)</button>
+                    <button class="filter-tab" onclick="setCardFilter('memorized', this)" id="tab-memorized">Memorized (<span id="count-memorized">0</span>)</button>
+                </div>
+
+                <div class="search-and-select-row">
+                    <div class="set-search-box">
+                        <input type="text"
+                               id="setSearchInput"
+                               class="set-search-input"
+                               placeholder="🔍 Type to search terms or definitions..."
+                               oninput="handleSearchInput(this.value)">
+                        <button type="button"
+                                class="search-clear-btn"
+                                id="searchClearBtn"
+                                title="Clear search"
+                                onclick="clearSetSearch()">✕</button>
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-secondary select-mode-btn"
+                            id="selectModeBtn"
+                            onclick="toggleSelectMode()">☑ Select</button>
+                </div>
+            </div>
+
+            <div id="cards-preview-list" style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 4.5rem;"></div>
+        </div>
+
+        <!-- Quiz arena -->
+        <div id="quiz-view" class="view">
+            <button class="btn btn-secondary" onclick="openSetDetail(currentSetId)" style="margin-bottom: 1rem;">← Exit Quiz</button>
+            <div class="quiz-container" id="quiz-arena"></div>
+        </div>
+
+        <!-- Edit cards -->
+        <div id="edit-view" class="view">
+            <button class="btn btn-secondary" onclick="openSetDetail(currentSetId)" style="margin-bottom: 1rem;">← Cancel</button>
+            <div class="set-header-box">
+                <h2>Edit Cards</h2>
+                <div id="edit-cards-container" style="margin-top: 1.5rem;"></div>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <button class="btn btn-secondary" onclick="addNewCardRow()">+ Add Another Card</button>
+                    <button class="btn btn-primary" onclick="saveEditedCards()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </section>
+</div>
+<div class="tabbar"><a class="tab" href="home.html"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a><a class="tab" href="course.html"><svg class="ic"><use href="#i-books"/></svg><span>Course</span></a><a class="tab on" href="quiz.html"><svg class="ic"><use href="#i-quiz"/></svg><span>Quiz</span></a><a class="tab" href="profile.html"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profile</span></a></div>
+</div>
+<div class="bottom-selection-bar" id="bottomSelectionBar">
+        <div class="selection-bar-left">
+            <span class="selection-count-badge" id="selectedCountBadge">0 selected</span>
+            <button type="button" class="btn btn-secondary" id="toggleSelectAllBtn" onclick="toggleSelectAllVisible()">Select All</button>
+        </div>
+        <div class="selection-bar-actions">
+            <button type="button" class="btn btn-primary" id="studySelectedBtn" onclick="openStudyModal('selected')" disabled>▶ Study (0)</button>
+            <button type="button" class="btn btn-secondary" id="bulkFavBtn" onclick="bulkToggleFavorite()" disabled>♥ Favorite</button>
+            <button type="button" class="btn btn-secondary" id="bulkMoveBtn" onclick="openMoveCardsModal()" disabled>↪ Move</button>
+            <button type="button" class="btn" id="bulkDeleteBtn" onclick="bulkDeleteCards()" disabled style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);">🗑 Delete</button>
+            <button type="button" class="btn btn-secondary" onclick="exitSelectMode()">Done</button>
+        </div>
+    </div>
+
+    
+
+
+    <!-- Move selected cards modal -->
+    <div class="modal-overlay" id="move-cards-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeMoveCardsModal()">×</button>
+            <div class="modal-head">
+                <h2>Move Selected Cards</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;" id="moveModalSubtitle">Choose a destination set</p>
+            </div>
+            <div style="margin-bottom: 1.25rem;">
+                <label for="targetSetSelect" style="display: block; margin-bottom: 0.45rem; font-weight: 500;">Destination Set</label>
+                <select id="targetSetSelect" style="width: 100%; padding: 0.65rem 0.75rem; border-radius: 8px; background: var(--card-bg); color: inherit; border: 1px solid var(--card-border);"></select>
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="confirmMoveSelectedCards()">Move Cards</button>
+        </div>
+    </div>
+
+    <!-- Study mode modal -->
+    <div class="modal-overlay" id="study-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeStudyModal()">×</button>
+            <div class="modal-head">
+                <h2>Select Study Mode</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Choose which cards to study and how you want to practice</p>
+            </div>
+
+            <div class="study-pool-section" id="studyPoolSection">
+                <span class="study-pool-label">Which cards do you want to study?</span>
+                <div class="study-pool-pills">
+                    <button type="button" class="pool-pill-btn active" data-pool="all" onclick="selectStudyPool('all', this)">
+                        <span>All Cards</span>
+                        <span class="pool-count-tag" id="poolCountAll">0</span>
+                    </button>
+                    <button type="button" class="pool-pill-btn" data-pool="not-memorized" onclick="selectStudyPool('not-memorized', this)">
+                        <span>Not Memorized</span>
+                        <span class="pool-count-tag" id="poolCountNotMem">0</span>
+                    </button>
+                    <button type="button" class="pool-pill-btn" data-pool="memorized" onclick="selectStudyPool('memorized', this)">
+                        <span>Memorized</span>
+                        <span class="pool-count-tag" id="poolCountMem">0</span>
+                    </button>
+                    <button type="button" class="pool-pill-btn" data-pool="favorites" onclick="selectStudyPool('favorites', this)">
+                        <span>♥ Favorites</span>
+                        <span class="pool-count-tag" id="poolCountFav">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="study-pool-section" id="selectedPoolNotice" style="display: none;">
+                <div class="selected-pool-banner" id="selectedPoolBannerText">Studying selected cards</div>
+            </div>
+
+            <div class="mode-option" onclick="startQuiz('flashcard')">
+                <div style="font-size: 1.5rem; margin-right: 1rem;">📋</div>
+                <div><h4>Flashcards</h4><p>Review with Good &amp; Bad buttons to track memorization.</p></div>
+            </div>
+            <div class="mode-option" onclick="startQuiz('mc')">
+                <div style="font-size: 1.5rem; margin-right: 1rem;">☑️</div>
+                <div><h4>Multiple Choice</h4><p>Test your recognition with 4 randomized choices.</p></div>
+            </div>
+            <div class="mode-option" onclick="startQuiz('type')">
+                <div style="font-size: 1.5rem; margin-right: 1rem;">⌨️</div>
+                <div><h4>Type Answer</h4><p>Type the correct term or answer from memory.</p></div>
+            </div>
+            <div class="mode-option" onclick="startQuiz('matching')">
+                <div style="font-size: 1.5rem; margin-right: 1rem;">🔀</div>
+                <div><h4>Matching</h4><p>Mix answers and match terms together.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create set modal -->
+    <div class="modal-overlay" id="create-set-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeCreateSetModal()">×</button>
+            <div class="modal-head"><h2>Create New Set</h2></div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display:block; margin-bottom:0.4rem; font-weight:500;">Set Title</label>
+                <input type="text" id="new-set-title" placeholder="e.g., Japanese Kanji, Biology Chapter 1">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display:block; margin-bottom:0.4rem; font-weight:500;">Description</label>
+                <input type="text" id="new-set-desc" placeholder="e.g., Basic vocabulary notes">
+            </div>
+            <button class="btn btn-primary" onclick="createNewSet()" style="width:100%; padding:0.75rem;">Create Set</button>
+        </div>
+    </div>
+
+    <!-- Pomodoro Timer Window Modal -->
+    
+<div class="modal-overlay" id="pomoModal"><div class="pomo-window">
+  <div class="pomo-window-header"><span style="font-weight:600;font-size:.9rem">Pomodoro Space</span>
+    <div class="window-controls"><button class="win-btn minimize" id="pomoMinimizeBtn" title="Minimize"></button><button class="win-btn close" id="pomoCloseBtn" title="Close"></button></div></div>
+  <div class="pomo-window-body">
+    <div class="pomo-modes"><button id="modeTimerBtn" class="on">Timer</button><button id="modeSwBtn">Stopwatch</button></div>
+    <div class="pomo-main">
+      <div class="pomo-side timer-only">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <button class="preset-btn" onclick="setPreset(15)">15m</button><button class="preset-btn" onclick="setPreset(25)">25m</button><button class="preset-btn" onclick="setPreset(45)">45m</button><button class="preset-btn" onclick="setPreset(60)">60m</button></div>
+        <div class="input-box"><label>Study Time (Mins)</label><input type="number" id="studyTimeInput" value="25" min="1"></div>
+      </div>
+      <div class="pomo-center"><div class="pomo-tree" id="pomoTree"></div><div class="timer-display" id="modalTimerDisplay">25:00</div></div>
+    </div>
+    <div class="pomo-actions"><button class="btn" id="resetTimerBtn">Reset</button><button class="btn" id="pauseTimerBtn">Pause</button><button class="btn btn-primary grow" id="startTimerBtn">Start Focus Session</button><button class="btn btn-primary grow hide" id="plantTreeBtn">🌳 Stop &amp; Plant Tree</button></div>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="doneModal"><div class="done-box">
+  <div class="done-tree" id="doneTree"></div><h3 id="doneTitle">Your timer is done!</h3><p id="doneMsg">Your tree is fully grown.</p>
+  <button class="btn btn-primary" id="doneCloseBtn" style="width:100%">Add to my forest</button>
+</div></div>
+
+
+</div>
+<script src="js/storage.js"></script>
+<script src="js/Icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+<script src="js/zz.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/pill.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app-common.js"></script>
+</body>
+</html>

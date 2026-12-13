@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profile · Smart Study Space</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-no-guest-banner>
+<div id="phone">
+<div id="app">
+<div class="appbar">
+    <img class="ab-logo" src="logo.svg" alt="">
+    <h1 id="screenTitle">Smart Study Space</h1>
+    <span class="guest-pill" id="guestPill">Guest</span>
+    <button class="pomo-btn-icon" id="openPomoBtn" type="button" aria-label="Pomodoro"><svg class="ic"><use href="#i-timer"/></svg><span id="headerTimerBadge">25:00</span></button>
+    <a class="ab-profile" href="profile.html" aria-label="Profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a><span id="userAvatar" hidden></span>
+  </div>
+
+  
+<div id="views">
+<section class="scr on" id="v-profile"><button class="gear" id="openSettings" type="button" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><aside class="user-card">
+                <div class="avatar-large" id="profileAvatar">U</div>
+                <h2 class="user-name" id="profileName">Student Account</h2>
+                <p class="user-email" id="profileEmail">user@smartstudy.space</p>
+                
+                <div class="profile-actions">
+                    <button class="profile-btn btn-edit" id="editProfileButton" onclick="openEditProfile()" style="display:none;">✏️ Edit</button>
+                    <button class="profile-btn" id="singleAuthButton" onclick="handleAuthButtonClick()">Sign In</button>
+                </div>
+            </aside>
+            <section class="forest-card" id="forestCard" style="margin-top: 0;">
+                <div class="forest-head">
+                    <div>
+                        <div class="forest-title" id="forestTitle">🌳 Focus Forest</div>
+                    </div>
+                    <div class="forest-tabs" role="tablist" aria-label="Forest session scope">
+                        <button type="button" class="forest-tab-btn active" id="tabForestDay" onclick="setForestScope('day')">Day Forest</button>
+                        <button type="button" class="forest-tab-btn" id="tabForestTotal" onclick="setForestScope('total')">All Total Trees</button>
+                    </div>
+                </div>
+
+                <div class="forest-session-banner" id="forestSessionBanner">
+                    <div class="forest-stat-group">
+                        <span class="forest-stat-main" id="forestScopeFocusTime">0h 0m</span>
+                        <span class="forest-stat-sub" id="forestScopeSessionCount">0 sessions</span>
+                    </div>
+                    <span class="forest-stat-scope" id="forestScopeLabel">Selected day</span>
+                </div>
+
+                <div class="forest-ground-wrap">
+                    <div class="forest-ground-stage" id="forestGroundStage">
+                        <div class="forest" id="profileForestGrid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forest-card" id="calendarCard">
+                <div class="forest-head">
+                    <div class="forest-title" id="calendarCardTitle">Study Calendar</div>
+                    <div class="cal-controls">
+                        <div class="view-switch" role="group" aria-label="Time recording view">
+                            <button type="button" class="active" id="btnViewCalendar" onclick="setRecordView('calendar')">Calendar</button>
+                            <button type="button" id="btnViewGraph" onclick="setRecordView('graph')">Monthly Graph</button>
+                        </div>
+                        <div class="forest-nav">
+                            <button onclick="changeCalMonth(-1)" aria-label="Previous month">‹</button>
+                            <span id="calMonthLabel"></span>
+                            <button onclick="changeCalMonth(1)" aria-label="Next month">›</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="calendarViewContainer">
+                    <div class="cal-head"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+
+                <div id="graphViewContainer" style="display: none;">
+                    <div class="month-graph-box">
+                        <div class="month-graph-meta">
+                            <span id="monthGraphSummary">Monthly study minutes</span>
+                            <span id="monthGraphPeak">Peak: 0m</span>
+                        </div>
+                        <div class="month-bars-scroll">
+                            <div class="month-bars" id="monthGraphBars"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+</div>
+<div class="tabbar"><a class="tab" href="home.html"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a><a class="tab" href="course.html"><svg class="ic"><use href="#i-books"/></svg><span>Course</span></a><a class="tab" href="quiz.html"><svg class="ic"><use href="#i-quiz"/></svg><span>Quiz</span></a><a class="tab on" href="profile.html"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profile</span></a></div>
+</div>
+
+
+    <div class="modal-overlay" id="signInModal">
+        <div class="modal">
+            <h3 class="modal-title">Sign In & Restore Data</h3>
+            <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input type="text" id="signInNameInput" class="form-input" placeholder="e.g. Aung Aung">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="signInEmailInput" class="form-input" placeholder="e.g. name@example.com">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="closeSignInModal()">Cancel</button>
+                <button class="modal-btn btn-save" onclick="restoreAndSignIn()">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal">
+            <h3 class="modal-title">Edit Profile</h3>
+            <div class="edit-avatar-row">
+                <div class="avatar-large" id="editAvatarPreview">U</div>
+                <div class="edit-avatar-actions">
+                    <button type="button" class="modal-btn" onclick="document.getElementById('avatarFileInput').click()">Change photo</button>
+                    <button type="button" class="btn-link" onclick="removeEditAvatar()">Remove photo</button>
+                    <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Display name</label>
+                <input type="text" id="editNameInput" class="form-input" maxlength="40" placeholder="e.g. Aung Aung">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" onclick="closeEditProfile()">Cancel</button>
+                <button class="modal-btn btn-save" onclick="saveEditProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pomodoro Timer Window Modal -->
+    
+<div id="settings"><div class="set-bar"><button class="x" id="closeSettings" type="button" aria-label="Back"><svg class="ic"><use href="#i-arrow-left"/></svg></button><b>Settings</b></div>
+<div class="set-body"><section class="forest-card" id="settingsCard">
+                <div class="forest-title" style="margin-bottom: 6px;">⚙️ Appearance &amp; Language</div>
+                <div class="set-row"><label>Theme</label>
+                    <div class="seg"><button data-pref="theme" data-val="dark">Dark</button><button data-pref="theme" data-val="light">Light</button></div></div>
+                <div class="set-row"><label>Season</label>
+                    <div class="seg"><button data-pref="season" data-val="auto">Auto (by month)</button><button data-pref="season" data-val="default">Default</button><button data-pref="season" data-val="spring">Spring</button><button data-pref="season" data-val="summer">Summer</button><button data-pref="season" data-val="autumn">Autumn</button><button data-pref="season" data-val="winter">Winter</button></div>
+                    <div class="settings-hint">Season only changes your forest trees, the Pomodoro tree and the robot.</div></div>
+                <div class="set-row"><label>Language</label>
+                    <div class="seg no-i18n"><button data-pref="lang" data-val="en">English</button><button data-pref="lang" data-val="my">မြန်မာ</button></div></div>
+                <div class="set-row"><label>Robot companion</label>
+                    <div class="seg"><button data-pref="robot" data-val="on">On</button><button data-pref="robot" data-val="off">Off</button></div></div>
+            <div class="set-row"><label>Robot size <span id="robotSizeVal" class="rs-val">36</span></label><div class="rs-wrap"><span class="rs-s">A</span><input type="range" id="robotSizeRange" min="24" max="64" step="1" value="36" aria-label="Robot size"><span class="rs-l">A</span></div></div></section><section class="forest-card" id="feedbackCard">
+                <div class="forest-title" style="margin-bottom: 12px;">💬 Send Feedback</div>
+                <textarea id="feedbackText" class="form-input feedback-box" maxlength="1500" placeholder="Write your message here..."></textarea>
+                <div class="feedback-hint">If there are any problems or bugs, you can message the developer here.</div>
+                <div class="feedback-actions">
+                    <span class="feedback-status" id="feedbackStatus"></span>
+                    <button type="button" class="modal-btn btn-save" onclick="sendFeedback()">Send</button>
+                </div>
+            </section><div class="site-footer"><span>© 2026 Smart Study Space · Original coded by <strong>HT</strong></span></div></div></div>
+<div class="modal-overlay" id="pomoModal"><div class="pomo-window">
+  <div class="pomo-window-header"><span style="font-weight:600;font-size:.9rem">Pomodoro Space</span>
+    <div class="window-controls"><button class="win-btn minimize" id="pomoMinimizeBtn" title="Minimize"></button><button class="win-btn close" id="pomoCloseBtn" title="Close"></button></div></div>
+  <div class="pomo-window-body">
+    <div class="pomo-modes"><button id="modeTimerBtn" class="on">Timer</button><button id="modeSwBtn">Stopwatch</button></div>
+    <div class="pomo-main">
+      <div class="pomo-side timer-only">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <button class="preset-btn" onclick="setPreset(15)">15m</button><button class="preset-btn" onclick="setPreset(25)">25m</button><button class="preset-btn" onclick="setPreset(45)">45m</button><button class="preset-btn" onclick="setPreset(60)">60m</button></div>
+        <div class="input-box"><label>Study Time (Mins)</label><input type="number" id="studyTimeInput" value="25" min="1"></div>
+      </div>
+      <div class="pomo-center"><div class="pomo-tree" id="pomoTree"></div><div class="timer-display" id="modalTimerDisplay">25:00</div></div>
+    </div>
+    <div class="pomo-actions"><button class="btn" id="resetTimerBtn">Reset</button><button class="btn" id="pauseTimerBtn">Pause</button><button class="btn btn-primary grow" id="startTimerBtn">Start Focus Session</button><button class="btn btn-primary grow hide" id="plantTreeBtn">🌳 Stop &amp; Plant Tree</button></div>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="doneModal"><div class="done-box">
+  <div class="done-tree" id="doneTree"></div><h3 id="doneTitle">Your timer is done!</h3><p id="doneMsg">Your tree is fully grown.</p>
+  <button class="btn btn-primary" id="doneCloseBtn" style="width:100%">Add to my forest</button>
+</div></div>
+
+
+</div>
+<script src="js/storage.js"></script>
+<script src="js/Icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/pill.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app-common.js"></script>
+</body>
+</html>

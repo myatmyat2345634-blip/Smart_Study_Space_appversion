@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · Smart Study Space</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/planner.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-no-guest-banner>
+<div id="phone">
+<div id="app">
+<div class="appbar">
+    <img class="ab-logo" src="logo.svg" alt="">
+    <h1 id="screenTitle">Smart Study Space</h1>
+    <span class="guest-pill" id="guestPill">Guest</span>
+    <button class="pomo-btn-icon" id="openPomoBtn" type="button" aria-label="Pomodoro"><svg class="ic"><use href="#i-timer"/></svg><span id="headerTimerBadge">25:00</span></button>
+    <a class="ab-profile" href="profile.html" aria-label="Profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a><span id="userAvatar" hidden></span>
+  </div>
+
+  
+<div id="views">
+<section class="scr on" id="v-home">
+      <div class="hseg" role="tablist">
+        <button type="button" class="on" data-pane="0">Today</button>
+        <button type="button" data-pane="1">Planner</button>
+      </div>
+      <div class="panes-clip"><div id="panes">
+        <div class="pane">
+          <section class="card timetable-card">
+            <div class="card-header"><div class="card-title"><svg class="ic"><use href="#i-calendar"/></svg> Weekly Timetable</div><button class="btn" id="addScheduleBtn" type="button">+ Add</button></div>
+            <div class="schedule-grid timetable" id="scheduleGrid"></div>
+          </section>
+          <section class="card">
+            <div class="card-header"><div class="card-title"><svg class="ic"><use href="#i-list-check"/></svg> Master To-Do List</div></div>
+            <form id="todoForm" class="todo-input-group"><input type="text" id="todoTask" placeholder="Add a task..." required><button type="submit" class="btn btn-primary">Add</button></form>
+            <ul class="todo-list" id="todoList"></ul>
+          </section>
+          <section class="card home-links">
+            <div class="card-header"><div class="card-title"><svg class="ic"><use href="#i-link"/></svg> Quick Links</div><button class="btn" id="headerAddStickyBtn" type="button">+ Add</button></div>
+            <div class="link-list" id="stickyBoard"></div>
+          </section>
+        </div>
+        <div class="pane">
+          <section class="card">
+            <div class="card-header"><div class="card-title"><svg class="ic"><use href="#i-clipboard"/></svg> Assignments &amp; Exams</div><button type="button" class="btn btn-primary" id="openTrackBtn">+ Track</button></div>
+            <div class="assignment-table-wrapper"><table><thead><tr><th>Task</th><th>Due Date</th><th>Time Left</th><th>Action</th></tr></thead><tbody id="assignmentTableBody"></tbody></table></div>
+          </section>
+          <section class="card planner-card" id="plannerCard">
+            <div class="card-header"><div class="card-title"><svg class="ic"><use href="#i-calendar-days"/></svg> Planner</div><button type="button" class="btn btn-primary" id="plAddBtn">+ Plan</button></div>
+            <div class="pl-bar">
+              <div class="pl-tabs" role="tablist"><button type="button" class="pl-tab active" data-view="week" role="tab">Week</button><button type="button" class="pl-tab" data-view="calendar" role="tab">Calendar</button></div>
+              <div class="cal-nav pl-nav"><button type="button" id="plPrev" aria-label="Previous">‹</button><select id="plMonth" aria-label="Month"></select><select id="plYear" aria-label="Year"></select><button type="button" id="plNext" aria-label="Next">›</button></div>
+              <button type="button" class="btn" id="plToday">Today</button>
+              <span class="pl-pending" id="plPending"></span>
+            </div>
+            <div id="plWeek" class="pl-view"></div>
+            <div id="plCal" class="pl-view" hidden>
+              <div class="cal-head"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+              <div id="plCalGrid" class="cal-grid"></div>
+              <div id="plAgenda" class="pl-agenda"></div>
+            </div>
+          </section>
+        </div>
+      </div></div>
+    </section>
+</div>
+<div class="tabbar"><a class="tab on" href="home.html"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a><a class="tab" href="course.html"><svg class="ic"><use href="#i-books"/></svg><span>Course</span></a><a class="tab" href="quiz.html"><svg class="ic"><use href="#i-quiz"/></svg><span>Quiz</span></a><a class="tab" href="profile.html"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profile</span></a></div>
+</div>
+<div class="modal-overlay" id="trackModal"><div class="track-box">
+  <div class="sheet-h"><h3>Track Assignment / Exam</h3><button type="button" id="closeTrackBtn" aria-label="Close" class="x">&times;</button></div>
+  <form id="assignmentForm" class="assign-form">
+    <input type="text" id="assignTitle" placeholder="Task or exam name..." required>
+    <input type="datetime-local" id="assignDue" required>
+    <div class="assign-opts">
+      <select id="assignPriority" title="Importance"><option value="Normal">🟢 Normal</option><option value="Medium Priority">🟡 Medium</option><option value="High Priority">🔴 High</option></select>
+      <input type="color" id="assignColor" value="#7cc4ff" title="Calendar highlight colour">
+      <button type="submit" class="btn btn-primary">Track</button>
+    </div>
+  </form>
+</div></div>
+
+
+<div id="scheduleModal"><div class="sheet-in">
+  <div class="sheet-h"><h3>Add Class or Event</h3><button id="closeModalBtn" type="button" class="x" aria-label="Close">&times;</button></div>
+  <form id="scheduleForm">
+    <label class="fl">Day of the Week
+      <select id="modalDay" required><option value="monday">Monday</option><option value="tuesday">Tuesday</option><option value="wednesday">Wednesday</option><option value="thursday">Thursday</option><option value="friday">Friday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select></label>
+    <div class="fl">Time Range
+      <div class="two"><input type="time" id="startTime" required><span>to</span><input type="time" id="endTime" required></div></div>
+    <label class="fl">Event / Class Name<input type="text" id="modalDetail" placeholder="e.g., Lecture, Lab, Meeting" required></label>
+    <div class="fl">Color<div class="tt-swatches" id="ttSwatches"></div><input type="hidden" id="modalColor" value="#38bdf8"></div>
+    <div class="two"><button type="submit" id="saveScheduleBtn" class="btn btn-primary" style="flex:1">Save</button><button type="button" id="deleteScheduleBtn" class="btn" style="display:none;color:var(--danger-txt)">Delete</button></div>
+  </form>
+</div></div>
+
+
+<div class="modal-overlay" id="pomoModal"><div class="pomo-window">
+  <div class="pomo-window-header"><span style="font-weight:600;font-size:.9rem">Pomodoro Space</span>
+    <div class="window-controls"><button class="win-btn minimize" id="pomoMinimizeBtn" title="Minimize"></button><button class="win-btn close" id="pomoCloseBtn" title="Close"></button></div></div>
+  <div class="pomo-window-body">
+    <div class="pomo-modes"><button id="modeTimerBtn" class="on">Timer</button><button id="modeSwBtn">Stopwatch</button></div>
+    <div class="pomo-main">
+      <div class="pomo-side timer-only">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <button class="preset-btn" onclick="setPreset(15)">15m</button><button class="preset-btn" onclick="setPreset(25)">25m</button><button class="preset-btn" onclick="setPreset(45)">45m</button><button class="preset-btn" onclick="setPreset(60)">60m</button></div>
+        <div class="input-box"><label>Study Time (Mins)</label><input type="number" id="studyTimeInput" value="25" min="1"></div>
+      </div>
+      <div class="pomo-center"><div class="pomo-tree" id="pomoTree"></div><div class="timer-display" id="modalTimerDisplay">25:00</div></div>
+    </div>
+    <div class="pomo-actions"><button class="btn" id="resetTimerBtn">Reset</button><button class="btn" id="pauseTimerBtn">Pause</button><button class="btn btn-primary grow" id="startTimerBtn">Start Focus Session</button><button class="btn btn-primary grow hide" id="plantTreeBtn">🌳 Stop &amp; Plant Tree</button></div>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="doneModal"><div class="done-box">
+  <div class="done-tree" id="doneTree"></div><h3 id="doneTitle">Your timer is done!</h3><p id="doneMsg">Your tree is fully grown.</p>
+  <button class="btn btn-primary" id="doneCloseBtn" style="width:100%">Add to my forest</button>
+</div></div>
+
+
+</div>
+<script src="js/storage.js"></script>
+<script src="js/Icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/home.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pill.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app-common.js"></script>
+<script src="js/home-ui.js"></script>
+</body>
+</html>

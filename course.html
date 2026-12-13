@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Courses · Smart Study Space</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/course.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-no-guest-banner>
+<div id="phone">
+<div id="app">
+<div class="appbar">
+    <img class="ab-logo" src="logo.svg" alt="">
+    <h1 id="screenTitle">Smart Study Space</h1>
+    <span class="guest-pill" id="guestPill">Guest</span>
+    <button class="pomo-btn-icon" id="openPomoBtn" type="button" aria-label="Pomodoro"><svg class="ic"><use href="#i-timer"/></svg><span id="headerTimerBadge">25:00</span></button>
+    <a class="ab-profile" href="profile.html" aria-label="Profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a><span id="userAvatar" hidden></span>
+  </div>
+
+  
+<div id="views">
+<section class="scr on" id="v-course"><div class="workspace-container">
+        
+        
+        <!-- SIDEBAR / COURSE LIST -->
+        <aside class="sidebar-card">
+  <div class="course-bar">
+    <button class="btn btn-primary btn-add" type="button" onclick="openCourseModal()">+ Add Course</button>
+    <div class="course-search" id="csBox">
+      <button type="button" class="cs-toggle" onclick="toggleCS()" aria-label="Search courses"><svg class="ic"><use href="#i-search"/></svg></button>
+      <input type="text" id="courseSearchInput" placeholder="Search courses…" autocomplete="off" inputmode="search" aria-label="Search courses" oninput="onCourseSearch(this.value)" onkeydown="if(event.key==='Enter'){selectFirstMatch()}">
+      <button type="button" class="cs-clear" id="courseSearchClear" aria-label="Clear search" onclick="clearCourseSearch()">✕</button>
+    </div>
+  </div>
+  <div class="course-list" id="courseList"></div>
+</aside>
+
+        <!-- COURSE WORKSPACE AREA -->
+        <section class="workspace-card" id="workspaceArea">
+            
+            <!-- WORKSPACE HEADER -->
+            <div class="workspace-header">
+                <div class="course-title-group">
+                    <span class="course-color-pill" id="currentCourseColor"></span>
+                    <h1 id="currentCourseName">Select a Course</h1>
+                </div>
+                
+                <!-- WORKSPACE TABS -->
+                <div class="workspace-tabs">
+  <button class="tab-btn active" id="tabTodoBtn" type="button" onclick="switchTab('todo')"><span>📌</span>To-Do List</button>
+  <button class="tab-btn" id="tabTextbookBtn" type="button" onclick="switchTab('textbook')"><span>📚</span>Textbook &amp; Materials</button>
+  <button class="tab-btn" id="tabNotesBtn" type="button" onclick="switchTab('notes')"><span>📝</span>Lecture Notes</button>
+</div>
+            </div>
+
+            <!-- TAB 1: TEXTBOOK & MATERIALS -->
+            <div class="tab-content active" id="tabTodo">
+                <div class="stacked-layout">
+                    
+                    <!-- COURSE TO-DO LIST -->
+                    <div class="card-inner">
+                        <div class="card-inner-header">
+                            <h3>📌 Course To-Do List</h3>
+                            <span class="subtext">Syncs to main homepage to-do list with course color badge</span>
+                        </div>
+                        <form id="courseTodoForm" class="input-group">
+                            <input type="text" id="courseTodoInput" placeholder="Add task for this course..." required>
+                            <button type="submit" class="btn btn-primary">Add Task</button>
+                        </form>
+                        <ul class="todo-list" id="courseTodoList">
+                            <!-- Tasks render here -->
+                        </ul>
+                    </div>
+
+                    </div></div>
+<div class="tab-content" id="tabTextbook"><div class="stacked-layout">
+                    <div class="card-inner">
+                        <div class="card-inner-header">
+                            <h3>📁 Textbooks, Slides & Media</h3>
+                            <span class="subtext">Upload PDFs, Slides, Images, or Videos. Tap any file to open it right here in the system.</span>
+                        </div>
+                        
+                        <div class="drop-zone" id="dropZone" role="button" tabindex="0" onclick="document.getElementById('fileUploadInput').click()">
+                            <div class="drop-icon">📥</div>
+                            <span><strong style="color: var(--accent-sky)">Tap to browse</strong> or drag &amp; drop files here</span>
+                            <input type="file" id="fileUploadInput" multiple hidden onchange="handleFileUpload(event)" onclick="event.stopPropagation()">
+                        </div>
+
+                        <ul class="file-list" id="courseFileList">
+                            <!-- Clickable files render here -->
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 2: LECTURE NOTES (RICH TEXT EDITOR WITH TXT DOWNLOAD) -->
+            <div class="tab-content" id="tabNotes">
+                <div class="editor-wrapper">
+                    
+                    <!-- EDITOR TOOLBAR -->
+                    <div class="editor-toolbar">
+                        <select onchange="formatDoc('fontSize', this.value)">
+                            <option value="3">Normal Size</option>
+                            <option value="1">Small</option>
+                            <option value="4">Large</option>
+                            <option value="6">Heading</option>
+                        </select>
+                        <button class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('bold')" title="Bold"><b>B</b></button>
+                        <button class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
+                        <button class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('underline')" title="Underline"><u>U</u></button>
+                        
+                        <!-- Text Color -->
+                        <label class="tool-label" title="Text Color">
+                            <span>A</span>
+                            <input type="color" onchange="formatDoc('foreColor', this.value)">
+                        </label>
+                        
+                        <!-- Text Highlight -->
+                        <label class="tool-label" title="Highlight Color">
+                            <span style="background: #FDE047; color: #000; padding: 0 4px; border-radius: 2px;">H</span>
+                            <input type="color" value="#ffff00" onchange="formatDoc('hiliteColor', this.value)">
+                        </label>
+
+                        <button class="tool-btn" onmousedown="event.preventDefault()" onclick="formatDoc('insertUnorderedList')" title="Bullet List">• List</button>
+                        
+                        <!-- Image Upload -->
+
+                        <!-- SAVE: keeps bold / colours / pictures (opens in any browser or Word) -->
+                        <button class="tool-btn btn-export" onclick="downloadNotesAsHtml()" title="Keeps bold, colours and pictures. Opens in any browser.">
+                            💾 Save note
+                        </button>
+                        <button class="tool-btn btn-export" onclick="downloadNotesAsDocx()" title="Word file: keeps bold, colours and pictures. Opens in Word, Google Docs or the phone Word app.">
+                            📝 Word (.docx)
+                        </button>
+                        <button class="tool-btn" onclick="downloadNotesAsTxt()" title="Text only: NO bold, colours or pictures. Use Save note to keep them.">
+                            📄 Text only
+                        </button>
+
+                        <span class="autosave-status" id="saveStatus">Auto-saved</span>
+                    </div>
+
+                    <!-- EDITABLE AREA -->
+                    <div class="editor-body" id="noteEditor" contenteditable="true" oninput="triggerAutoSave()">
+                        <p>Type your lecture notes here...</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </div></section>
+</div>
+<div class="tabbar"><a class="tab" href="home.html"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a><a class="tab on" href="course.html"><svg class="ic"><use href="#i-books"/></svg><span>Course</span></a><a class="tab" href="quiz.html"><svg class="ic"><use href="#i-quiz"/></svg><span>Quiz</span></a><a class="tab" href="profile.html"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Profile</span></a></div>
+</div>
+
+
+    <!-- CREATE COURSE MODAL -->
+    <div class="modal-overlay" id="courseModal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>Add New Course</h3>
+                <button class="close-btn" onclick="closeCourseModal()">✕</button>
+            </div>
+            <form id="createCourseForm">
+                <div class="form-group">
+                    <label>Course Name</label>
+                    <input type="text" id="newCourseName" placeholder="e.g. Computer Science, Japanese" required>
+                </div>
+                <div class="form-group">
+                    <label>Course Theme Color</label>
+                    <input type="color" id="newCourseColor" value="#0284C7">
+                </div>
+                <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+                    <button type="button" class="btn" onclick="closeCourseModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FILE VIEWER (opens files inside the system) -->
+    <div class="viewer-overlay" id="fileViewer" aria-hidden="true">
+        <div class="viewer-bar">
+            <button type="button" class="viewer-btn viewer-back" onclick="closeFileViewer()">← Back</button>
+            <div class="viewer-title" id="viewerTitle">File</div>
+            <a class="viewer-btn" id="viewerNewTab" target="_blank" rel="noopener">↗ <span class="vb-label">Open in new tab</span></a>
+            <a class="viewer-btn" id="viewerDownload">⬇ <span class="vb-label">Download</span></a>
+            <button type="button" class="viewer-btn viewer-close" onclick="closeFileViewer()" aria-label="Close">✕</button>
+        </div>
+        <div class="viewer-body" id="viewerBody"></div>
+    </div>
+
+    
+
+    <!-- Pomodoro Timer Window Modal -->
+
+<div class="modal-overlay" id="pomoModal"><div class="pomo-window">
+  <div class="pomo-window-header"><span style="font-weight:600;font-size:.9rem">Pomodoro Space</span>
+    <div class="window-controls"><button class="win-btn minimize" id="pomoMinimizeBtn" title="Minimize"></button><button class="win-btn close" id="pomoCloseBtn" title="Close"></button></div></div>
+  <div class="pomo-window-body">
+    <div class="pomo-modes"><button id="modeTimerBtn" class="on">Timer</button><button id="modeSwBtn">Stopwatch</button></div>
+    <div class="pomo-main">
+      <div class="pomo-side timer-only">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <button class="preset-btn" onclick="setPreset(15)">15m</button><button class="preset-btn" onclick="setPreset(25)">25m</button><button class="preset-btn" onclick="setPreset(45)">45m</button><button class="preset-btn" onclick="setPreset(60)">60m</button></div>
+        <div class="input-box"><label>Study Time (Mins)</label><input type="number" id="studyTimeInput" value="25" min="1"></div>
+      </div>
+      <div class="pomo-center"><div class="pomo-tree" id="pomoTree"></div><div class="timer-display" id="modalTimerDisplay">25:00</div></div>
+    </div>
+    <div class="pomo-actions"><button class="btn" id="resetTimerBtn">Reset</button><button class="btn" id="pauseTimerBtn">Pause</button><button class="btn btn-primary grow" id="startTimerBtn">Start Focus Session</button><button class="btn btn-primary grow hide" id="plantTreeBtn">🌳 Stop &amp; Plant Tree</button></div>
+  </div>
+</div></div>
+
+<div class="modal-overlay" id="doneModal"><div class="done-box">
+  <div class="done-tree" id="doneTree"></div><h3 id="doneTitle">Your timer is done!</h3><p id="doneMsg">Your tree is fully grown.</p>
+  <button class="btn btn-primary" id="doneCloseBtn" style="width:100%">Add to my forest</button>
+</div></div>
+
+
+</div>
+<script src="js/storage.js"></script>
+<script src="js/Icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/main.js"></script>
+<script src="js/docx-export.js"></script>
+<script src="js/course.js"></script>
+<script src="js/pill.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app-common.js"></script>
+</body>
+</html>

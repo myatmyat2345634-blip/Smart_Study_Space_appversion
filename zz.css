@@ -1,0 +1,281 @@
+:root{
+    --bg-color: #0a0e16;
+    --card-bg: #141b2b;
+    --card-border: #2a3650;
+    --text-main: #FFFFFF;
+    --text-muted: #AEB9CE;
+    --accent: #38BDF8;
+    --accent-hover: #7DD3FC;
+    --danger: #F87171;
+    --danger-bg: rgba(248, 113, 113, 0.12);
+    --success: #4ADE80;
+    --success-bg: rgba(74, 222, 128, 0.12);
+}
+#v-quiz .app-container,#v-quiz.app-container,#bottomSelectionBar .app-container,#bottomSelectionBar.app-container,#study-modal .app-container,#study-modal.app-container,#move-cards-modal .app-container,#move-cards-modal.app-container,#create-set-modal .app-container,#create-set-modal.app-container{ width: 100%; max-width: 1000px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); flex-grow: 1; }
+#v-quiz .toolbar,#v-quiz.toolbar,#bottomSelectionBar .toolbar,#bottomSelectionBar.toolbar,#study-modal .toolbar,#study-modal.toolbar,#move-cards-modal .toolbar,#move-cards-modal.toolbar,#create-set-modal .toolbar,#create-set-modal.toolbar{ display: flex; justify-content: flex-start; margin-bottom: 1.25rem; }
+#v-quiz .btn-secondary,#v-quiz.btn-secondary,#bottomSelectionBar .btn-secondary,#bottomSelectionBar.btn-secondary,#study-modal .btn-secondary,#study-modal.btn-secondary,#move-cards-modal .btn-secondary,#move-cards-modal.btn-secondary,#create-set-modal .btn-secondary,#create-set-modal.btn-secondary{ background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); }
+#v-quiz .btn-secondary:hover,#v-quiz.btn-secondary:hover,#bottomSelectionBar .btn-secondary:hover,#bottomSelectionBar.btn-secondary:hover,#study-modal .btn-secondary:hover,#study-modal.btn-secondary:hover,#move-cards-modal .btn-secondary:hover,#move-cards-modal.btn-secondary:hover,#create-set-modal .btn-secondary:hover,#create-set-modal.btn-secondary:hover{ background: var(--p3); border-color: var(--accent); }
+#v-quiz .view,#v-quiz.view,#bottomSelectionBar .view,#bottomSelectionBar.view,#study-modal .view,#study-modal.view,#move-cards-modal .view,#move-cards-modal.view,#create-set-modal .view,#create-set-modal.view{ display: none; width: 100%; }
+#v-quiz .view.active,#v-quiz.view.active,#bottomSelectionBar .view.active,#bottomSelectionBar.view.active,#study-modal .view.active,#study-modal.view.active,#move-cards-modal .view.active,#move-cards-modal.view.active,#create-set-modal .view.active,#create-set-modal.view.active{ display: block; }
+#v-quiz .sets-grid,#v-quiz.sets-grid,#bottomSelectionBar .sets-grid,#bottomSelectionBar.sets-grid,#study-modal .sets-grid,#study-modal.sets-grid,#move-cards-modal .sets-grid,#move-cards-modal.sets-grid,#create-set-modal .sets-grid,#create-set-modal.sets-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1.25rem; width: 100%; }
+#v-quiz .set-card,#v-quiz.set-card,#bottomSelectionBar .set-card,#bottomSelectionBar.set-card,#study-modal .set-card,#study-modal.set-card,#move-cards-modal .set-card,#move-cards-modal.set-card,#create-set-modal .set-card,#create-set-modal.set-card{ background: linear-gradient(180deg, var(--p1), var(--card-bg)); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.4rem; cursor: pointer; position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; min-width: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
+#v-quiz .set-card:hover,#v-quiz.set-card:hover,#bottomSelectionBar .set-card:hover,#bottomSelectionBar.set-card:hover,#study-modal .set-card:hover,#study-modal.set-card:hover,#move-cards-modal .set-card:hover,#move-cards-modal.set-card:hover,#create-set-modal .set-card:hover,#create-set-modal.set-card:hover{ transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 0 28px -10px rgba(56, 189, 248, .55); }
+#v-quiz .set-card h3,#v-quiz.set-card h3,#bottomSelectionBar .set-card h3,#bottomSelectionBar.set-card h3,#study-modal .set-card h3,#study-modal.set-card h3,#move-cards-modal .set-card h3,#move-cards-modal.set-card h3,#create-set-modal .set-card h3,#create-set-modal.set-card h3{ font-size: 1.2rem; margin-bottom: .25rem; padding-right: 34px; overflow-wrap: anywhere; }
+#v-quiz .set-card p,#v-quiz.set-card p,#bottomSelectionBar .set-card p,#bottomSelectionBar.set-card p,#study-modal .set-card p,#study-modal.set-card p,#move-cards-modal .set-card p,#move-cards-modal.set-card p,#create-set-modal .set-card p,#create-set-modal.set-card p{ color: var(--text-muted); font-size: .9rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+#v-quiz .set-stats,#v-quiz.set-stats,#bottomSelectionBar .set-stats,#bottomSelectionBar.set-stats,#study-modal .set-stats,#study-modal.set-stats,#move-cards-modal .set-stats,#move-cards-modal.set-stats,#create-set-modal .set-stats,#create-set-modal.set-stats{ font-size: .85rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+#v-quiz .delete-set-btn,#v-quiz.delete-set-btn,#bottomSelectionBar .delete-set-btn,#bottomSelectionBar.delete-set-btn,#study-modal .delete-set-btn,#study-modal.delete-set-btn,#move-cards-modal .delete-set-btn,#move-cards-modal.delete-set-btn,#create-set-modal .delete-set-btn,#create-set-modal.delete-set-btn{ position: absolute; top: .75rem; right: .75rem; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--text-muted); cursor: pointer; font-size: 1.05rem; line-height: 1; }
+#v-quiz .delete-set-btn:hover,#v-quiz.delete-set-btn:hover,#bottomSelectionBar .delete-set-btn:hover,#bottomSelectionBar.delete-set-btn:hover,#study-modal .delete-set-btn:hover,#study-modal.delete-set-btn:hover,#move-cards-modal .delete-set-btn:hover,#move-cards-modal.delete-set-btn:hover,#create-set-modal .delete-set-btn:hover,#create-set-modal.delete-set-btn:hover{ color: #fff; background: var(--danger); }
+#v-quiz .set-header-box,#v-quiz.set-header-box,#bottomSelectionBar .set-header-box,#bottomSelectionBar.set-header-box,#study-modal .set-header-box,#study-modal.set-header-box,#move-cards-modal .set-header-box,#move-cards-modal.set-header-box,#create-set-modal .set-header-box,#create-set-modal.set-header-box{ background: var(--card-bg); border: 1px solid var(--card-border); padding: clamp(1.1rem, 3vw, 2rem); border-radius: 16px; margin-bottom: 1.5rem; }
+#v-quiz .set-header-box h2,#v-quiz.set-header-box h2,#bottomSelectionBar .set-header-box h2,#bottomSelectionBar.set-header-box h2,#study-modal .set-header-box h2,#study-modal.set-header-box h2,#move-cards-modal .set-header-box h2,#move-cards-modal.set-header-box h2,#create-set-modal .set-header-box h2,#create-set-modal.set-header-box h2{ font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: .5rem; overflow-wrap: anywhere; }
+#v-quiz .action-buttons,#v-quiz.action-buttons,#bottomSelectionBar .action-buttons,#bottomSelectionBar.action-buttons,#study-modal .action-buttons,#study-modal.action-buttons,#move-cards-modal .action-buttons,#move-cards-modal.action-buttons,#create-set-modal .action-buttons,#create-set-modal.action-buttons{ display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+#v-quiz .action-buttons button,#v-quiz.action-buttons button,#bottomSelectionBar .action-buttons button,#bottomSelectionBar.action-buttons button,#study-modal .action-buttons button,#study-modal.action-buttons button,#move-cards-modal .action-buttons button,#move-cards-modal.action-buttons button,#create-set-modal .action-buttons button,#create-set-modal.action-buttons button{ flex: 1 1 140px; padding: .8rem; font-size: 1rem; }
+#v-quiz .filter-tabs,#v-quiz.filter-tabs,#bottomSelectionBar .filter-tabs,#bottomSelectionBar.filter-tabs,#study-modal .filter-tabs,#study-modal.filter-tabs,#move-cards-modal .filter-tabs,#move-cards-modal.filter-tabs,#create-set-modal .filter-tabs,#create-set-modal.filter-tabs{ display: flex; gap: 1.5rem; border-bottom: 1px solid var(--card-border); margin-bottom: 1.5rem; padding-bottom: .5rem; overflow-x: auto; white-space: nowrap; }
+#v-quiz .filter-tab,#v-quiz.filter-tab,#bottomSelectionBar .filter-tab,#bottomSelectionBar.filter-tab,#study-modal .filter-tab,#study-modal.filter-tab,#move-cards-modal .filter-tab,#move-cards-modal.filter-tab,#create-set-modal .filter-tab,#create-set-modal.filter-tab{ background: none; border: 0; font-size: 1rem; font-weight: 600; color: var(--text-muted); cursor: pointer; padding-bottom: .25rem; position: relative; flex-shrink: 0; }
+#v-quiz .filter-tab.active,#v-quiz.filter-tab.active,#bottomSelectionBar .filter-tab.active,#bottomSelectionBar.filter-tab.active,#study-modal .filter-tab.active,#study-modal.filter-tab.active,#move-cards-modal .filter-tab.active,#move-cards-modal.filter-tab.active,#create-set-modal .filter-tab.active,#create-set-modal.filter-tab.active{ color: var(--text-main); }
+#v-quiz .filter-tab.active::after,#v-quiz.filter-tab.active::after,#bottomSelectionBar .filter-tab.active::after,#bottomSelectionBar.filter-tab.active::after,#study-modal .filter-tab.active::after,#study-modal.filter-tab.active::after,#move-cards-modal .filter-tab.active::after,#move-cards-modal.filter-tab.active::after,#create-set-modal .filter-tab.active::after,#create-set-modal.filter-tab.active::after{ content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 3px; background: var(--accent); border-radius: 2px; }
+#v-quiz .modal,#v-quiz.modal,#bottomSelectionBar .modal,#bottomSelectionBar.modal,#study-modal .modal,#study-modal.modal,#move-cards-modal .modal,#move-cards-modal.modal,#create-set-modal .modal,#create-set-modal.modal{ background: var(--card-bg); border: 1px solid var(--card-border); width: 100%; max-width: 550px; max-height: 92vh; overflow-y: auto; border-radius: 20px; padding: clamp(1.2rem, 4vw, 2rem); box-shadow: 0 30px 60px -20px #000; position: relative; }
+#v-quiz .modal-head,#v-quiz.modal-head,#bottomSelectionBar .modal-head,#bottomSelectionBar.modal-head,#study-modal .modal-head,#study-modal.modal-head,#move-cards-modal .modal-head,#move-cards-modal.modal-head,#create-set-modal .modal-head,#create-set-modal.modal-head{ margin-bottom: 1.5rem; padding-right: 36px; }
+#v-quiz .modal-close,#v-quiz.modal-close,#bottomSelectionBar .modal-close,#bottomSelectionBar.modal-close,#study-modal .modal-close,#study-modal.modal-close,#move-cards-modal .modal-close,#move-cards-modal.modal-close,#create-set-modal .modal-close,#create-set-modal.modal-close{ position: absolute; top: 1rem; right: 1rem; background: var(--p3); border: 0; color: var(--text-main); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+#v-quiz .modal-close:hover,#v-quiz.modal-close:hover,#bottomSelectionBar .modal-close:hover,#bottomSelectionBar.modal-close:hover,#study-modal .modal-close:hover,#study-modal.modal-close:hover,#move-cards-modal .modal-close:hover,#move-cards-modal.modal-close:hover,#create-set-modal .modal-close:hover,#create-set-modal.modal-close:hover{ background: var(--danger); }
+#v-quiz .mode-option,#v-quiz.mode-option,#bottomSelectionBar .mode-option,#bottomSelectionBar.mode-option,#study-modal .mode-option,#study-modal.mode-option,#move-cards-modal .mode-option,#move-cards-modal.mode-option,#create-set-modal .mode-option,#create-set-modal.mode-option{ display: flex; align-items: center; padding: 1rem; background: var(--in); border: 1px solid var(--card-border); border-radius: 12px; margin-bottom: .75rem; cursor: pointer; }
+#v-quiz .mode-option:hover,#v-quiz.mode-option:hover,#bottomSelectionBar .mode-option:hover,#bottomSelectionBar.mode-option:hover,#study-modal .mode-option:hover,#study-modal.mode-option:hover,#move-cards-modal .mode-option:hover,#move-cards-modal.mode-option:hover,#create-set-modal .mode-option:hover,#create-set-modal.mode-option:hover{ background: var(--hover); border-color: var(--accent); }
+#v-quiz .mode-option div h4,#v-quiz.mode-option div h4,#bottomSelectionBar .mode-option div h4,#bottomSelectionBar.mode-option div h4,#study-modal .mode-option div h4,#study-modal.mode-option div h4,#move-cards-modal .mode-option div h4,#move-cards-modal.mode-option div h4,#create-set-modal .mode-option div h4,#create-set-modal.mode-option div h4{ font-size: 1rem; margin-bottom: .2rem; }
+#v-quiz .mode-option div p,#v-quiz.mode-option div p,#bottomSelectionBar .mode-option div p,#bottomSelectionBar.mode-option div p,#study-modal .mode-option div p,#study-modal.mode-option div p,#move-cards-modal .mode-option div p,#move-cards-modal.mode-option div p,#create-set-modal .mode-option div p,#create-set-modal.mode-option div p{ font-size: .85rem; color: var(--text-muted); }
+#v-quiz .quiz-container,#v-quiz.quiz-container,#bottomSelectionBar .quiz-container,#bottomSelectionBar.quiz-container,#study-modal .quiz-container,#study-modal.quiz-container,#move-cards-modal .quiz-container,#move-cards-modal.quiz-container,#create-set-modal .quiz-container,#create-set-modal.quiz-container{ background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: clamp(1rem, 3vw, 2rem); text-align: center; }
+#v-quiz .flashcard-box,#v-quiz.flashcard-box,#bottomSelectionBar .flashcard-box,#bottomSelectionBar.flashcard-box,#study-modal .flashcard-box,#study-modal.flashcard-box,#move-cards-modal .flashcard-box,#move-cards-modal.flashcard-box,#create-set-modal .flashcard-box,#create-set-modal.flashcard-box{ perspective: 1000px; width: 100%; height: clamp(210px, 55vw, 280px); cursor: pointer; margin: 1.5rem 0; }
+#v-quiz .flashcard-inner,#v-quiz.flashcard-inner,#bottomSelectionBar .flashcard-inner,#bottomSelectionBar.flashcard-inner,#study-modal .flashcard-inner,#study-modal.flashcard-inner,#move-cards-modal .flashcard-inner,#move-cards-modal.flashcard-inner,#create-set-modal .flashcard-inner,#create-set-modal.flashcard-inner{ position: relative; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+#v-quiz .flashcard-inner.flipped,#v-quiz.flashcard-inner.flipped,#bottomSelectionBar .flashcard-inner.flipped,#bottomSelectionBar.flashcard-inner.flipped,#study-modal .flashcard-inner.flipped,#study-modal.flashcard-inner.flipped,#move-cards-modal .flashcard-inner.flipped,#move-cards-modal.flashcard-inner.flipped,#create-set-modal .flashcard-inner.flipped,#create-set-modal.flashcard-inner.flipped{ transform: rotateY(180deg); }
+#v-quiz .fc-face,#v-quiz.fc-face,#bottomSelectionBar .fc-face,#bottomSelectionBar.fc-face,#study-modal .fc-face,#study-modal.fc-face,#move-cards-modal .fc-face,#move-cards-modal.fc-face,#create-set-modal .fc-face,#create-set-modal.fc-face{ position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; justify-content: center; align-items: center; border-radius: 16px; font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 600; padding: 1.5rem; border: 1px solid var(--accent); box-shadow: 0 0 30px -12px rgba(56, 189, 248, .5); overflow-wrap: anywhere; overflow-y: auto; }
+#v-quiz .fc-front,#v-quiz.fc-front,#bottomSelectionBar .fc-front,#bottomSelectionBar.fc-front,#study-modal .fc-front,#study-modal.fc-front,#move-cards-modal .fc-front,#move-cards-modal.fc-front,#create-set-modal .fc-front,#create-set-modal.fc-front,#v-quiz .fc-back,#v-quiz.fc-back,#bottomSelectionBar .fc-back,#bottomSelectionBar.fc-back,#study-modal .fc-back,#study-modal.fc-back,#move-cards-modal .fc-back,#move-cards-modal.fc-back,#create-set-modal .fc-back,#create-set-modal.fc-back{ background: var(--in); color: var(--text-main); }
+#v-quiz .fc-back,#v-quiz.fc-back,#bottomSelectionBar .fc-back,#bottomSelectionBar.fc-back,#study-modal .fc-back,#study-modal.fc-back,#move-cards-modal .fc-back,#move-cards-modal.fc-back,#create-set-modal .fc-back,#create-set-modal.fc-back{ transform: rotateY(180deg); }
+#v-quiz .flashcard-actions,#v-quiz.flashcard-actions,#bottomSelectionBar .flashcard-actions,#bottomSelectionBar.flashcard-actions,#study-modal .flashcard-actions,#study-modal.flashcard-actions,#move-cards-modal .flashcard-actions,#move-cards-modal.flashcard-actions,#create-set-modal .flashcard-actions,#create-set-modal.flashcard-actions{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+#v-quiz .fc-btn-bad,#v-quiz.fc-btn-bad,#bottomSelectionBar .fc-btn-bad,#bottomSelectionBar.fc-btn-bad,#study-modal .fc-btn-bad,#study-modal.fc-btn-bad,#move-cards-modal .fc-btn-bad,#move-cards-modal.fc-btn-bad,#create-set-modal .fc-btn-bad,#create-set-modal.fc-btn-bad,#v-quiz .fc-btn-good,#v-quiz.fc-btn-good,#bottomSelectionBar .fc-btn-good,#bottomSelectionBar.fc-btn-good,#study-modal .fc-btn-good,#study-modal.fc-btn-good,#move-cards-modal .fc-btn-good,#move-cards-modal.fc-btn-good,#create-set-modal .fc-btn-good,#create-set-modal.fc-btn-good{ color: #fff; padding: .9rem; font-size: 1rem; font-weight: 600; border: 0; border-radius: 10px; cursor: pointer; }
+#v-quiz .fc-btn-bad,#v-quiz.fc-btn-bad,#bottomSelectionBar .fc-btn-bad,#bottomSelectionBar.fc-btn-bad,#study-modal .fc-btn-bad,#study-modal.fc-btn-bad,#move-cards-modal .fc-btn-bad,#move-cards-modal.fc-btn-bad,#create-set-modal .fc-btn-bad,#create-set-modal.fc-btn-bad{ background: #ef4444; }
+#v-quiz .fc-btn-good,#v-quiz.fc-btn-good,#bottomSelectionBar .fc-btn-good,#bottomSelectionBar.fc-btn-good,#study-modal .fc-btn-good,#study-modal.fc-btn-good,#move-cards-modal .fc-btn-good,#move-cards-modal.fc-btn-good,#create-set-modal .fc-btn-good,#create-set-modal.fc-btn-good{ background: #22c55e; }
+#v-quiz .fc-btn-bad:hover,#v-quiz.fc-btn-bad:hover,#bottomSelectionBar .fc-btn-bad:hover,#bottomSelectionBar.fc-btn-bad:hover,#study-modal .fc-btn-bad:hover,#study-modal.fc-btn-bad:hover,#move-cards-modal .fc-btn-bad:hover,#move-cards-modal.fc-btn-bad:hover,#create-set-modal .fc-btn-bad:hover,#create-set-modal.fc-btn-bad:hover,#v-quiz .fc-btn-good:hover,#v-quiz.fc-btn-good:hover,#bottomSelectionBar .fc-btn-good:hover,#bottomSelectionBar.fc-btn-good:hover,#study-modal .fc-btn-good:hover,#study-modal.fc-btn-good:hover,#move-cards-modal .fc-btn-good:hover,#move-cards-modal.fc-btn-good:hover,#create-set-modal .fc-btn-good:hover,#create-set-modal.fc-btn-good:hover{ opacity: .9; }
+#v-quiz .mc-options,#v-quiz.mc-options,#bottomSelectionBar .mc-options,#bottomSelectionBar.mc-options,#study-modal .mc-options,#study-modal.mc-options,#move-cards-modal .mc-options,#move-cards-modal.mc-options,#create-set-modal .mc-options,#create-set-modal.mc-options{ display: flex; flex-direction: column; gap: .75rem; margin-top: 1.5rem; }
+#v-quiz .mc-btn,#v-quiz.mc-btn,#bottomSelectionBar .mc-btn,#bottomSelectionBar.mc-btn,#study-modal .mc-btn,#study-modal.mc-btn,#move-cards-modal .mc-btn,#move-cards-modal.mc-btn,#create-set-modal .mc-btn,#create-set-modal.mc-btn{ padding: 1rem; background: var(--in); border: 1px solid var(--card-border); border-radius: 10px; font-size: 1rem; cursor: pointer; font-weight: 500; text-align: left; display: flex; align-items: center; gap: 1rem; color: var(--text-main); overflow-wrap: anywhere; }
+#v-quiz .mc-btn:hover,#v-quiz.mc-btn:hover,#bottomSelectionBar .mc-btn:hover,#bottomSelectionBar.mc-btn:hover,#study-modal .mc-btn:hover,#study-modal.mc-btn:hover,#move-cards-modal .mc-btn:hover,#move-cards-modal.mc-btn:hover,#create-set-modal .mc-btn:hover,#create-set-modal.mc-btn:hover{ background: var(--hover); border-color: var(--accent); }
+#v-quiz .mc-btn.correct,#v-quiz.mc-btn.correct,#bottomSelectionBar .mc-btn.correct,#bottomSelectionBar.mc-btn.correct,#study-modal .mc-btn.correct,#study-modal.mc-btn.correct,#move-cards-modal .mc-btn.correct,#move-cards-modal.mc-btn.correct,#create-set-modal .mc-btn.correct,#create-set-modal.mc-btn.correct{ background: var(--success-bg); border-color: var(--success); color: var(--ok-txt); }
+#v-quiz .mc-btn.incorrect,#v-quiz.mc-btn.incorrect,#bottomSelectionBar .mc-btn.incorrect,#bottomSelectionBar.mc-btn.incorrect,#study-modal .mc-btn.incorrect,#study-modal.mc-btn.incorrect,#move-cards-modal .mc-btn.incorrect,#move-cards-modal.mc-btn.incorrect,#create-set-modal .mc-btn.incorrect,#create-set-modal.mc-btn.incorrect{ background: var(--danger-bg); border-color: var(--danger); color: var(--danger-txt); }
+#v-quiz .mc-number,#v-quiz.mc-number,#bottomSelectionBar .mc-number,#bottomSelectionBar.mc-number,#study-modal .mc-number,#study-modal.mc-number,#move-cards-modal .mc-number,#move-cards-modal.mc-number,#create-set-modal .mc-number,#create-set-modal.mc-number{ flex-shrink: 0; background: var(--p3); width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
+#v-quiz .mc-btn.correct .mc-number,#v-quiz.mc-btn.correct .mc-number,#bottomSelectionBar .mc-btn.correct .mc-number,#bottomSelectionBar.mc-btn.correct .mc-number,#study-modal .mc-btn.correct .mc-number,#study-modal.mc-btn.correct .mc-number,#move-cards-modal .mc-btn.correct .mc-number,#move-cards-modal.mc-btn.correct .mc-number,#create-set-modal .mc-btn.correct .mc-number,#create-set-modal.mc-btn.correct .mc-number{ background: rgba(34, 197, 94, .2); color: var(--ok-txt); }
+#v-quiz .mc-btn.incorrect .mc-number,#v-quiz.mc-btn.incorrect .mc-number,#bottomSelectionBar .mc-btn.incorrect .mc-number,#bottomSelectionBar.mc-btn.incorrect .mc-number,#study-modal .mc-btn.incorrect .mc-number,#study-modal.mc-btn.incorrect .mc-number,#move-cards-modal .mc-btn.incorrect .mc-number,#move-cards-modal.mc-btn.incorrect .mc-number,#create-set-modal .mc-btn.incorrect .mc-number,#create-set-modal.mc-btn.incorrect .mc-number{ background: rgba(239, 68, 68, .2); color: var(--danger-txt); }
+#v-quiz .matching-grid,#v-quiz.matching-grid,#bottomSelectionBar .matching-grid,#bottomSelectionBar.matching-grid,#study-modal .matching-grid,#study-modal.matching-grid,#move-cards-modal .matching-grid,#move-cards-modal.matching-grid,#create-set-modal .matching-grid,#create-set-modal.matching-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; text-align: left; }
+#v-quiz .match-box,#v-quiz.match-box,#bottomSelectionBar .match-box,#bottomSelectionBar.match-box,#study-modal .match-box,#study-modal.match-box,#move-cards-modal .match-box,#move-cards-modal.match-box,#create-set-modal .match-box,#create-set-modal.match-box{ padding: 1rem; background: var(--in); border: 1px solid var(--card-border); border-radius: 10px; cursor: pointer; margin-bottom: .75rem; color: var(--text-main); overflow-wrap: anywhere; }
+#v-quiz .match-box:hover,#v-quiz.match-box:hover,#bottomSelectionBar .match-box:hover,#bottomSelectionBar.match-box:hover,#study-modal .match-box:hover,#study-modal.match-box:hover,#move-cards-modal .match-box:hover,#move-cards-modal.match-box:hover,#create-set-modal .match-box:hover,#create-set-modal.match-box:hover{ background: var(--hover); }
+#v-quiz .match-box.selected,#v-quiz.match-box.selected,#bottomSelectionBar .match-box.selected,#bottomSelectionBar.match-box.selected,#study-modal .match-box.selected,#study-modal.match-box.selected,#move-cards-modal .match-box.selected,#move-cards-modal.match-box.selected,#create-set-modal .match-box.selected,#create-set-modal.match-box.selected{ border-color: var(--accent); background: rgba(2, 132, 199, .22); }
+#v-quiz .match-box.incorrect,#v-quiz.match-box.incorrect,#bottomSelectionBar .match-box.incorrect,#bottomSelectionBar.match-box.incorrect,#study-modal .match-box.incorrect,#study-modal.match-box.incorrect,#move-cards-modal .match-box.incorrect,#move-cards-modal.match-box.incorrect,#create-set-modal .match-box.incorrect,#create-set-modal.match-box.incorrect{ border-color: var(--danger); background: var(--danger-bg); color: var(--danger-txt); }
+#v-quiz .card-row-edit,#v-quiz.card-row-edit,#bottomSelectionBar .card-row-edit,#bottomSelectionBar.card-row-edit,#study-modal .card-row-edit,#study-modal.card-row-edit,#move-cards-modal .card-row-edit,#move-cards-modal.card-row-edit,#create-set-modal .card-row-edit,#create-set-modal.card-row-edit{ display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; align-items: center; }
+#v-quiz .card-row-edit input,#v-quiz.card-row-edit input,#bottomSelectionBar .card-row-edit input,#bottomSelectionBar.card-row-edit input,#study-modal .card-row-edit input,#study-modal.card-row-edit input,#move-cards-modal .card-row-edit input,#move-cards-modal.card-row-edit input,#create-set-modal .card-row-edit input,#create-set-modal.card-row-edit input{ flex: 1 1 140px; min-width: 0; }
+#v-quiz .set-controls-bar,#v-quiz.set-controls-bar,#bottomSelectionBar .set-controls-bar,#bottomSelectionBar.set-controls-bar,#study-modal .set-controls-bar,#study-modal.set-controls-bar,#move-cards-modal .set-controls-bar,#move-cards-modal.set-controls-bar,#create-set-modal .set-controls-bar,#create-set-modal.set-controls-bar{
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+#v-quiz .search-and-select-row,#v-quiz.search-and-select-row,#bottomSelectionBar .search-and-select-row,#bottomSelectionBar.search-and-select-row,#study-modal .search-and-select-row,#study-modal.search-and-select-row,#move-cards-modal .search-and-select-row,#move-cards-modal.search-and-select-row,#create-set-modal .search-and-select-row,#create-set-modal.search-and-select-row{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+#v-quiz .set-search-box,#v-quiz.set-search-box,#bottomSelectionBar .set-search-box,#bottomSelectionBar.set-search-box,#study-modal .set-search-box,#study-modal.set-search-box,#move-cards-modal .set-search-box,#move-cards-modal.set-search-box,#create-set-modal .set-search-box,#create-set-modal.set-search-box{
+            flex: 1 1 260px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+#v-quiz .set-search-input,#v-quiz.set-search-input,#bottomSelectionBar .set-search-input,#bottomSelectionBar.set-search-input,#study-modal .set-search-input,#study-modal.set-search-input,#move-cards-modal .set-search-input,#move-cards-modal.set-search-input,#create-set-modal .set-search-input,#create-set-modal.set-search-input{
+            width: 100%;
+            padding: 0.65rem 2.2rem 0.65rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: inherit;
+            font-size: 0.92rem;
+        }
+#v-quiz .set-search-input:focus,#v-quiz.set-search-input:focus,#bottomSelectionBar .set-search-input:focus,#bottomSelectionBar.set-search-input:focus,#study-modal .set-search-input:focus,#study-modal.set-search-input:focus,#move-cards-modal .set-search-input:focus,#move-cards-modal.set-search-input:focus,#create-set-modal .set-search-input:focus,#create-set-modal.set-search-input:focus{
+            outline: none;
+            border-color: var(--accent);
+        }
+#v-quiz .search-clear-btn,#v-quiz.search-clear-btn,#bottomSelectionBar .search-clear-btn,#bottomSelectionBar.search-clear-btn,#study-modal .search-clear-btn,#study-modal.search-clear-btn,#move-cards-modal .search-clear-btn,#move-cards-modal.search-clear-btn,#create-set-modal .search-clear-btn,#create-set-modal.search-clear-btn{
+            position: absolute;
+            right: 0.6rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 0.15rem 0.35rem;
+            display: none;
+        }
+#v-quiz .search-clear-btn.visible,#v-quiz.search-clear-btn.visible,#bottomSelectionBar .search-clear-btn.visible,#bottomSelectionBar.search-clear-btn.visible,#study-modal .search-clear-btn.visible,#study-modal.search-clear-btn.visible,#move-cards-modal .search-clear-btn.visible,#move-cards-modal.search-clear-btn.visible,#create-set-modal .search-clear-btn.visible,#create-set-modal.search-clear-btn.visible{
+            display: block;
+        }
+#v-quiz .select-mode-btn.is-selecting,#v-quiz.select-mode-btn.is-selecting,#bottomSelectionBar .select-mode-btn.is-selecting,#bottomSelectionBar.select-mode-btn.is-selecting,#study-modal .select-mode-btn.is-selecting,#study-modal.select-mode-btn.is-selecting,#move-cards-modal .select-mode-btn.is-selecting,#move-cards-modal.select-mode-btn.is-selecting,#create-set-modal .select-mode-btn.is-selecting,#create-set-modal.select-mode-btn.is-selecting{
+            border-color: #f87171;
+            color: var(--danger-txt);
+            background: rgba(239, 68, 68, 0.12);
+        }
+#v-quiz .card-preview-item,#v-quiz.card-preview-item,#bottomSelectionBar .card-preview-item,#bottomSelectionBar.card-preview-item,#study-modal .card-preview-item,#study-modal.card-preview-item,#move-cards-modal .card-preview-item,#move-cards-modal.card-preview-item,#create-set-modal .card-preview-item,#create-set-modal.card-preview-item{
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+#v-quiz .card-preview-item.selectable,#v-quiz.card-preview-item.selectable,#bottomSelectionBar .card-preview-item.selectable,#bottomSelectionBar.card-preview-item.selectable,#study-modal .card-preview-item.selectable,#study-modal.card-preview-item.selectable,#move-cards-modal .card-preview-item.selectable,#move-cards-modal.card-preview-item.selectable,#create-set-modal .card-preview-item.selectable,#create-set-modal.card-preview-item.selectable{
+            cursor: pointer;
+        }
+#v-quiz .card-preview-item.selected,#v-quiz.card-preview-item.selected,#bottomSelectionBar .card-preview-item.selected,#bottomSelectionBar.card-preview-item.selected,#study-modal .card-preview-item.selected,#study-modal.card-preview-item.selected,#move-cards-modal .card-preview-item.selected,#move-cards-modal.card-preview-item.selected,#create-set-modal .card-preview-item.selected,#create-set-modal.card-preview-item.selected{
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.08);
+        }
+#v-quiz .card-item-left,#v-quiz.card-item-left,#bottomSelectionBar .card-item-left,#bottomSelectionBar.card-item-left,#study-modal .card-item-left,#study-modal.card-item-left,#move-cards-modal .card-item-left,#move-cards-modal.card-item-left,#create-set-modal .card-item-left,#create-set-modal.card-item-left{
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+#v-quiz .card-select-checkbox,#v-quiz.card-select-checkbox,#bottomSelectionBar .card-select-checkbox,#bottomSelectionBar.card-select-checkbox,#study-modal .card-select-checkbox,#study-modal.card-select-checkbox,#move-cards-modal .card-select-checkbox,#move-cards-modal.card-select-checkbox,#create-set-modal .card-select-checkbox,#create-set-modal.card-select-checkbox{
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+#v-quiz .card-item-right,#v-quiz.card-item-right,#bottomSelectionBar .card-item-right,#bottomSelectionBar.card-item-right,#study-modal .card-item-right,#study-modal.card-item-right,#move-cards-modal .card-item-right,#move-cards-modal.card-item-right,#create-set-modal .card-item-right,#create-set-modal.card-item-right{
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+#v-quiz .fav-btn,#v-quiz.fav-btn,#bottomSelectionBar .fav-btn,#bottomSelectionBar.fav-btn,#study-modal .fav-btn,#study-modal.fav-btn,#move-cards-modal .fav-btn,#move-cards-modal.fav-btn,#create-set-modal .fav-btn,#create-set-modal.fav-btn{
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: #94a3b8;
+            border-radius: 6px;
+            padding: 0.25rem 0.55rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            transition: all 0.15s ease;
+        }
+#v-quiz .fav-btn:hover,#v-quiz.fav-btn:hover,#bottomSelectionBar .fav-btn:hover,#bottomSelectionBar.fav-btn:hover,#study-modal .fav-btn:hover,#study-modal.fav-btn:hover,#move-cards-modal .fav-btn:hover,#move-cards-modal.fav-btn:hover,#create-set-modal .fav-btn:hover,#create-set-modal.fav-btn:hover{
+            border-color: #f43f5e;
+            color: var(--danger-txt);
+        }
+#v-quiz .fav-btn.is-fav,#v-quiz.fav-btn.is-fav,#bottomSelectionBar .fav-btn.is-fav,#bottomSelectionBar.fav-btn.is-fav,#study-modal .fav-btn.is-fav,#study-modal.fav-btn.is-fav,#move-cards-modal .fav-btn.is-fav,#move-cards-modal.fav-btn.is-fav,#create-set-modal .fav-btn.is-fav,#create-set-modal.fav-btn.is-fav{
+            border-color: #f43f5e;
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--danger-txt);
+        }
+#v-quiz .bottom-selection-bar,#v-quiz.bottom-selection-bar,#bottomSelectionBar .bottom-selection-bar,#bottomSelectionBar.bottom-selection-bar,#study-modal .bottom-selection-bar,#study-modal.bottom-selection-bar,#move-cards-modal .bottom-selection-bar,#move-cards-modal.bottom-selection-bar,#create-set-modal .bottom-selection-bar,#create-set-modal.bottom-selection-bar{
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%) translateY(120%);
+            width: min(940px, calc(100% - 24px));
+            background: var(--p1, rgba(15, 23, 42, 0.96));
+            border: 1px solid var(--card-border);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+#v-quiz .bottom-selection-bar.active,#v-quiz.bottom-selection-bar.active,#bottomSelectionBar .bottom-selection-bar.active,#bottomSelectionBar.bottom-selection-bar.active,#study-modal .bottom-selection-bar.active,#study-modal.bottom-selection-bar.active,#move-cards-modal .bottom-selection-bar.active,#move-cards-modal.bottom-selection-bar.active,#create-set-modal .bottom-selection-bar.active,#create-set-modal.bottom-selection-bar.active{
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+#v-quiz .selection-bar-left,#v-quiz.selection-bar-left,#bottomSelectionBar .selection-bar-left,#bottomSelectionBar.selection-bar-left,#study-modal .selection-bar-left,#study-modal.selection-bar-left,#move-cards-modal .selection-bar-left,#move-cards-modal.selection-bar-left,#create-set-modal .selection-bar-left,#create-set-modal.selection-bar-left{
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+#v-quiz .selection-count-badge,#v-quiz.selection-count-badge,#bottomSelectionBar .selection-count-badge,#bottomSelectionBar.selection-count-badge,#study-modal .selection-count-badge,#study-modal.selection-count-badge,#move-cards-modal .selection-count-badge,#move-cards-modal.selection-count-badge,#create-set-modal .selection-count-badge,#create-set-modal.selection-count-badge{
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-main, #f8fafc);
+            padding-right: 0.25rem;
+        }
+#v-quiz .selection-bar-actions,#v-quiz.selection-bar-actions,#bottomSelectionBar .selection-bar-actions,#bottomSelectionBar.selection-bar-actions,#study-modal .selection-bar-actions,#study-modal.selection-bar-actions,#move-cards-modal .selection-bar-actions,#move-cards-modal.selection-bar-actions,#create-set-modal .selection-bar-actions,#create-set-modal.selection-bar-actions{
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+#v-quiz .study-pool-section,#v-quiz.study-pool-section,#bottomSelectionBar .study-pool-section,#bottomSelectionBar.study-pool-section,#study-modal .study-pool-section,#study-modal.study-pool-section,#move-cards-modal .study-pool-section,#move-cards-modal.study-pool-section,#create-set-modal .study-pool-section,#create-set-modal.study-pool-section{
+            margin-bottom: 1.15rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+#v-quiz .study-pool-label,#v-quiz.study-pool-label,#bottomSelectionBar .study-pool-label,#bottomSelectionBar.study-pool-label,#study-modal .study-pool-label,#study-modal.study-pool-label,#move-cards-modal .study-pool-label,#move-cards-modal.study-pool-label,#create-set-modal .study-pool-label,#create-set-modal.study-pool-label{
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+#v-quiz .study-pool-pills,#v-quiz.study-pool-pills,#bottomSelectionBar .study-pool-pills,#bottomSelectionBar.study-pool-pills,#study-modal .study-pool-pills,#study-modal.study-pool-pills,#move-cards-modal .study-pool-pills,#move-cards-modal.study-pool-pills,#create-set-modal .study-pool-pills,#create-set-modal.study-pool-pills{
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+#v-quiz .pool-pill-btn,#v-quiz.pool-pill-btn,#bottomSelectionBar .pool-pill-btn,#bottomSelectionBar.pool-pill-btn,#study-modal .pool-pill-btn,#study-modal.pool-pill-btn,#move-cards-modal .pool-pill-btn,#move-cards-modal.pool-pill-btn,#create-set-modal .pool-pill-btn,#create-set-modal.pool-pill-btn{
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: inherit;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.15s ease;
+        }
+#v-quiz .pool-pill-btn:hover:not(:disabled),#v-quiz.pool-pill-btn:hover:not(:disabled),#bottomSelectionBar .pool-pill-btn:hover:not(:disabled),#bottomSelectionBar.pool-pill-btn:hover:not(:disabled),#study-modal .pool-pill-btn:hover:not(:disabled),#study-modal.pool-pill-btn:hover:not(:disabled),#move-cards-modal .pool-pill-btn:hover:not(:disabled),#move-cards-modal.pool-pill-btn:hover:not(:disabled),#create-set-modal .pool-pill-btn:hover:not(:disabled),#create-set-modal.pool-pill-btn:hover:not(:disabled){
+            border-color: var(--accent);
+        }
+#v-quiz .pool-pill-btn.active,#v-quiz.pool-pill-btn.active,#bottomSelectionBar .pool-pill-btn.active,#bottomSelectionBar.pool-pill-btn.active,#study-modal .pool-pill-btn.active,#study-modal.pool-pill-btn.active,#move-cards-modal .pool-pill-btn.active,#move-cards-modal.pool-pill-btn.active,#create-set-modal .pool-pill-btn.active,#create-set-modal.pool-pill-btn.active{
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.15);
+            font-weight: 600;
+        }
+#v-quiz .pool-pill-btn:disabled,#v-quiz.pool-pill-btn:disabled,#bottomSelectionBar .pool-pill-btn:disabled,#bottomSelectionBar.pool-pill-btn:disabled,#study-modal .pool-pill-btn:disabled,#study-modal.pool-pill-btn:disabled,#move-cards-modal .pool-pill-btn:disabled,#move-cards-modal.pool-pill-btn:disabled,#create-set-modal .pool-pill-btn:disabled,#create-set-modal.pool-pill-btn:disabled{
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+#v-quiz .pool-count-tag,#v-quiz.pool-count-tag,#bottomSelectionBar .pool-count-tag,#bottomSelectionBar.pool-count-tag,#study-modal .pool-count-tag,#study-modal.pool-count-tag,#move-cards-modal .pool-count-tag,#move-cards-modal.pool-count-tag,#create-set-modal .pool-count-tag,#create-set-modal.pool-count-tag{
+            font-size: 0.78rem;
+            opacity: 0.85;
+        }
+#v-quiz .selected-pool-banner,#v-quiz.selected-pool-banner,#bottomSelectionBar .selected-pool-banner,#bottomSelectionBar.selected-pool-banner,#study-modal .selected-pool-banner,#study-modal.selected-pool-banner,#move-cards-modal .selected-pool-banner,#move-cards-modal.selected-pool-banner,#create-set-modal .selected-pool-banner,#create-set-modal.selected-pool-banner{
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--text-main, #e0f2fe);
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }

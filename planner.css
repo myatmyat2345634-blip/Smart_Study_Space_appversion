@@ -1,0 +1,77 @@
+/* Home page layout + Planner. Load AFTER main.css. */
+[hidden] { display: none !important; }
+
+/* ---- Home layout: timetable on top, then links, then to-do + assignments, then planner ---- */
+.home-top { grid-template-columns: minmax(0, 1fr); }
+.home-links, .home-mid > .card, .planner-card { padding: clamp(18px, 2.2vw, 30px); min-width: 0; }
+.home-links .link-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); max-height: none; overflow: visible; gap: 10px; }
+.home-mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--gap); align-items: stretch; }
+.home-mid .todo-list { max-height: 340px; overflow-y: auto; gap: 8px; }
+.home-mid .assignment-table-wrapper { max-height: 340px; overflow: auto; }
+
+
+/* ---- Planner toolbar ---- */
+.pl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; }
+.pl-tabs { display: inline-flex; background: var(--in); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.pl-tab { border: 0; background: none; color: var(--mut); font-family: inherit; font-size: .86rem; font-weight: 600; padding: 8px 18px; border-radius: 9px; cursor: pointer; }
+.pl-tab.active { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; }
+.pl-nav select { width: auto; background: transparent; border: 0; box-shadow: none; color: var(--tx); font-family: inherit; font-size: .9rem; font-weight: 600; padding: 6px 2px; cursor: pointer; }
+.pl-nav select option { background: var(--p1); color: var(--tx); }
+.pl-pending { margin-left: auto; font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #0284c7, #38bdf8); padding: 8px 14px; border-radius: 999px; }
+
+
+/* ---- Week view (hour grid) ---- */
+#plWeek { container-type: inline-size; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: var(--in); }
+.pl-wgrid { display: grid; grid-template-columns: 54px repeat(var(--n), 110px); width: max-content; }
+@supports (width: 1cqw) { .pl-wgrid { grid-template-columns: 54px repeat(var(--n), max(96px, calc((100cqw - 54px) / 7))); } }   /* 7 days fit on a wide screen, ~3 on a phone; scroll for the rest */
+.pl-corner, .pl-times { position: sticky; left: 0; z-index: 4; background: var(--in); border-right: 1px solid var(--line); }
+.pl-corner { border-bottom: 1px solid var(--line); }
+.pl-dh { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+.pl-dh small { color: var(--mut); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.pl-dh b { font-size: 1rem; min-width: 28px; text-align: center; padding: 1px 6px; border-radius: 999px; }
+.pl-dh.today small { color: var(--glow); }
+.pl-dh.today b { background: var(--glow); color: #fff; }
+.pl-dh.sel:not(.today) b { box-shadow: 0 0 0 2px var(--glow); }
+.pl-times { height: calc(var(--rows) * var(--hp)); }   /* position: sticky comes from the rule above */
+.pl-times span { position: absolute; right: 8px; transform: translateY(-50%); font-size: .7rem; color: var(--mut); white-space: nowrap; }
+.pl-times span:first-child { transform: none; top: 2px !important; }
+.pl-col { position: relative; height: calc(var(--rows) * var(--hp)); border-left: 1px solid var(--line); cursor: cell;
+          background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--hp) - 1px), var(--line) calc(var(--hp) - 1px), var(--line) var(--hp)); }
+.pl-col.today { background-color: color-mix(in srgb, var(--glow) 8%, transparent); }
+.pl-ev { position: absolute; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; gap: 1px; padding: 3px 5px; border: 0; border-radius: 7px;
+         background: var(--c); color: #fff; text-align: left; font-family: inherit; font-size: .72rem; font-weight: 600; line-height: 1.2; cursor: pointer; text-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.pl-ev span { overflow-wrap: anywhere; }
+.pl-ev small { font-size: .65rem; font-weight: 500; opacity: .92; }
+.pl-ev:hover { filter: brightness(1.08); z-index: 2; }
+.pl-ev.due { background: color-mix(in srgb, var(--c) 30%, var(--in)); color: var(--tx); border: 1.5px dashed var(--c); text-shadow: none; cursor: default; }
+.pl-now { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid #ef4444; z-index: 3; pointer-events: none; }
+
+/* ---- Calendar view + day agenda ---- */
+#plCal .cal-cell.sel { border-color: var(--glow); box-shadow: 0 0 0 1px var(--glow); }
+#plCal .cal-cell { min-height: clamp(54px, 6vw, 92px); }
+.pl-agenda { margin-top: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--in); display: flex; flex-direction: column; gap: 8px; }
+.pl-ag-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pl-empty { color: var(--mut); font-size: .85rem; padding: 4px 0; }
+.pl-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px;
+          background: var(--p1); color: var(--tx); font-family: inherit; font-size: .88rem; text-align: left; cursor: pointer; }
+button.pl-row:hover { border-color: var(--c); }
+.pl-row.due { border-style: dashed; border-left-style: solid; cursor: default; }
+.pl-row i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+.pl-r-t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pl-r-m { color: var(--mut); font-size: .78rem; white-space: nowrap; }
+
+/* ---- Add / edit window ---- */
+.pl-box { width: min(440px, 100%); max-height: 92vh; overflow-y: auto; }
+.pl-mh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.pl-mh h3 { margin: 0; font-size: 1.15rem; }
+.pl-x { background: none; border: 0; color: var(--mut); font-size: 1.6rem; line-height: 1; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; }
+.pl-x:hover { background: rgba(128, 128, 128, .16); }
+.pl-form { display: flex; flex-direction: column; gap: 12px; }
+.pl-form label { display: flex; flex-direction: column; gap: 5px; font-size: .8rem; color: var(--mut); }
+.pl-times2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pl-sw { display: flex; flex-wrap: wrap; gap: 10px; }
+.pl-sw button { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor: pointer; }
+.pl-sw button.on { border-color: var(--tx); box-shadow: inset 0 0 0 2px var(--p1); }
+.pl-err { min-height: 1em; font-size: .82rem; color: var(--danger-txt); }
+.pl-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.pl-del { margin-right: auto; color: var(--danger-txt); border-color: rgba(248, 113, 113, .4); }
